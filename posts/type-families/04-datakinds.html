@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>04-datakinds.md</title>
+<style>
+:root{
+  --bg:#fbf9f4; --fg:#1f1b16; --muted:#6b6257; --accent:#0f766e;
+  --panel:#f1ede4; --border:#e2ddd2; --code-bg:#f4f1ea;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#100e0b; --fg:#e8e2d6; --muted:#a49a8c; --accent:#5ec8bd;
+         --panel:#1a1713; --border:#2a2620; --code-bg:#191612; }
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{
+  margin:0 auto; padding:3rem 1.25rem 6rem; max-width:46rem;
+  background:var(--bg); color:var(--fg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+header.mdview-bar{
+  display:flex; gap:.75rem; align-items:center; justify-content:space-between;
+  max-width:46rem; margin:0 auto 2rem; padding:.5rem .75rem;
+  font-size:.8rem; color:var(--muted);
+  border:1px solid var(--border); border-radius:.6rem; background:var(--panel);
+}
+header.mdview-bar span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+header.mdview-bar a{color:var(--accent); text-decoration:none; white-space:nowrap}
+h1,h2,h3,h4{line-height:1.25; font-weight:650; margin:2.2rem 0 .8rem}
+h1{font-size:2rem; margin-top:0; letter-spacing:-.02em}
+h2{font-size:1.45rem; border-bottom:1px solid var(--border); padding-bottom:.3rem}
+h3{font-size:1.18rem}
+a{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+img{max-width:100%; height:auto; border-radius:.4rem}
+code,kbd,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-size:.88em; background:var(--code-bg); padding:.15em .35em; border-radius:.3rem}
+pre{background:var(--code-bg); padding:1rem; border-radius:.5rem; overflow:auto;
+    border:1px solid var(--border)}
+pre code{background:none; padding:0}
+blockquote{margin:1.2rem 0; padding:.2rem 1rem; color:var(--muted);
+           border-left:3px solid var(--accent)}
+table{border-collapse:collapse; width:100%; margin:1.2rem 0; font-size:.94rem}
+th,td{border:1px solid var(--border); padding:.5rem .7rem; text-align:left}
+th{background:var(--panel)}
+hr{border:none; border-top:1px solid var(--border); margin:2.5rem 0}
+ul,ol{padding-left:1.4rem}
+li{margin:.25rem 0}
+li input[type=checkbox]{margin-right:.4rem}
+img{display:block; margin:1rem 0}
+nav.toc{max-width:46rem; margin:0 auto 2rem; padding:1rem 1.2rem;
+        border:1px solid var(--border); border-radius:.6rem; background:var(--panel);
+        font-size:.9rem}
+nav.toc strong{display:block; margin-bottom:.4rem; color:var(--muted);
+               text-transform:uppercase; letter-spacing:.06em; font-size:.72rem}
+nav.toc ul{list-style:none; padding-left:0; margin:0}
+nav.toc li{margin:.15rem 0}
+nav.toc a{text-decoration:none}
+nav.toc .lvl3{padding-left:1rem; font-size:.85rem}
+@media print{ header.mdview-bar, nav.toc{display:none} body{padding:0; max-width:none} }
+</style>
+<style>
+.hll { background-color: #ffffcc }
+.c { color: #3D7B7B; font-style: italic } /* Comment */
+.err { border: 1px solid #F00 } /* Error */
+.k { color: #008000; font-weight: bold } /* Keyword */
+.o { color: #666 } /* Operator */
+.ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.cp { color: #9C6500 } /* Comment.Preproc */
+.cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.gd { color: #A00000 } /* Generic.Deleted */
+.ge { font-style: italic } /* Generic.Emph */
+.ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.gr { color: #E40000 } /* Generic.Error */
+.gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.gi { color: #008400 } /* Generic.Inserted */
+.go { color: #717171 } /* Generic.Output */
+.gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.gs { font-weight: bold } /* Generic.Strong */
+.gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.gt { color: #04D } /* Generic.Traceback */
+.kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.kp { color: #008000 } /* Keyword.Pseudo */
+.kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.kt { color: #B00040 } /* Keyword.Type */
+.m { color: #666 } /* Literal.Number */
+.s { color: #BA2121 } /* Literal.String */
+.na { color: #687822 } /* Name.Attribute */
+.nb { color: #008000 } /* Name.Builtin */
+.nc { color: #00F; font-weight: bold } /* Name.Class */
+.no { color: #800 } /* Name.Constant */
+.nd { color: #A2F } /* Name.Decorator */
+.ni { color: #717171; font-weight: bold } /* Name.Entity */
+.ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.nf { color: #00F } /* Name.Function */
+.nl { color: #767600 } /* Name.Label */
+.nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.nt { color: #008000; font-weight: bold } /* Name.Tag */
+.nv { color: #19177C } /* Name.Variable */
+.ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.w { color: #BBB } /* Text.Whitespace */
+.mb { color: #666 } /* Literal.Number.Bin */
+.mf { color: #666 } /* Literal.Number.Float */
+.mh { color: #666 } /* Literal.Number.Hex */
+.mi { color: #666 } /* Literal.Number.Integer */
+.mo { color: #666 } /* Literal.Number.Oct */
+.sa { color: #BA2121 } /* Literal.String.Affix */
+.sb { color: #BA2121 } /* Literal.String.Backtick */
+.sc { color: #BA2121 } /* Literal.String.Char */
+.dl { color: #BA2121 } /* Literal.String.Delimiter */
+.sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.s2 { color: #BA2121 } /* Literal.String.Double */
+.se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.sh { color: #BA2121 } /* Literal.String.Heredoc */
+.si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.sx { color: #008000 } /* Literal.String.Other */
+.sr { color: #A45A77 } /* Literal.String.Regex */
+.s1 { color: #BA2121 } /* Literal.String.Single */
+.ss { color: #19177C } /* Literal.String.Symbol */
+.bp { color: #008000 } /* Name.Builtin.Pseudo */
+.fm { color: #00F } /* Name.Function.Magic */
+.vc { color: #19177C } /* Name.Variable.Class */
+.vg { color: #19177C } /* Name.Variable.Global */
+.vi { color: #19177C } /* Name.Variable.Instance */
+.vm { color: #19177C } /* Name.Variable.Magic */
+.il { color: #666 } /* Literal.Number.Integer.Long */
+
+.nf { color: #5b8dd9 }                 /* function names: lighter blue */
+@media (prefers-color-scheme: dark) {
+  .nf { color: #8fb8ec }               /* lighter still on the dark theme */
+}
+html[data-theme="light"] .nf { color: #5b8dd9 }
+html[data-theme="dark"] .nf  { color: #8fb8ec }
+
+/* Module names in `import Project.FlappyBirdTutorial` are also pure #00F + bold;
+   give them the same lighter blue, and drop the bold so the line reads evenly. */
+.nn { color: #3f6cb0; font-weight: normal }
+@media (prefers-color-scheme: dark) {
+  .nn { color: #7ea9e0 }
+}
+html[data-theme="light"] .nn { color: #3f6cb0 }
+html[data-theme="dark"] .nn  { color: #7ea9e0 }
+
+
+picture { display: block; margin: 1rem 0; }
+picture img { margin: 0; }
+
+/* ---- bottom navigation panel (mirrors header.mdview-bar) ---- */
+nav.mdview-nav {
+  display: flex; gap: .75rem; align-items: center; justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  max-width: 46rem; margin: 2.5rem auto 0; padding: .5rem .75rem;
+  font-size: .8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: .6rem; background: var(--panel);
+}
+/* "top" is pinned to the right edge, mirroring the header's right-hand link,
+   without disturbing the centred Previous / Contents / Next group. */
+nav.mdview-nav > .mdview-top {
+  position: absolute; right: .75rem; top: 50%; transform: translateY(-50%);
+}
+@media (max-width: 34rem) {
+  nav.mdview-nav > .mdview-top { position: static; transform: none; }
+}
+nav.mdview-nav a {
+  color: var(--accent); text-decoration: none; white-space: nowrap;
+  padding: .1rem .15rem; border-radius: .25rem;
+}
+nav.mdview-nav a:hover, nav.mdview-nav a:focus {
+  text-decoration: underline; text-underline-offset: 2px;
+}
+
+/* ---- mirrored bar at the end of the page ---- */
+/* Standalone footer (pages with no Previous / Contents / Next panel) is styled
+   like the nav panel so the "top" link lands in the same right-hand spot. */
+footer.mdview-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem;
+  position: relative;
+  max-width: 46rem; margin: 2.5rem auto 0; padding: .5rem .75rem;
+  font-size: .8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: .6rem; background: var(--panel);
+}
+footer.mdview-bar a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+footer.mdview-bar a:hover { text-decoration: underline; text-underline-offset: 2px; }
+footer.mdview-bar > .mdview-top { margin-left: auto; }
+
+/* ---- theme toggle button ---- */
+#theme-toggle {
+  position: fixed; top: .75rem; right: .75rem; z-index: 9999;
+  font: inherit; font-size: .72rem; line-height: 1;
+  padding: .5rem .65rem; cursor: pointer;
+  color: var(--muted); background: var(--panel);
+  border: 1px solid var(--border); border-radius: .5rem;
+  opacity: .55; transition: opacity .15s;
+}
+#theme-toggle:hover, #theme-toggle:focus { opacity: 1; }
+
+/* ---- explicit override: just restate mdview's own variables ---- */
+/* mdview paints only the body, which is a centred 46rem column. The area
+   outside it is the bare root element, and with color-scheme:dark the
+   browser paints that canvas dark no matter what --bg says. Style it
+   explicitly so the surround matches the page theme. */
+html { background: var(--bg); }
+html[data-theme="light"], html[data-theme="light"] body {
+  --bg:#fbf9f4; --fg:#1f1b16; --muted:#6b6257; --accent:#0f766e;
+  --panel:#f1ede4; --border:#e2ddd2; --code-bg:#f4f1ea;
+  color-scheme: light;
+  background-color: #fbf9f4;
+  color: #1f1b16;
+}
+html[data-theme="dark"], html[data-theme="dark"] body {
+  --bg:#100e0b; --fg:#e8e2d6; --muted:#a49a8c; --accent:#5ec8bd;
+  --panel:#1a1713; --border:#2a2620; --code-bg:#191612;
+  color-scheme: dark;
+  background-color: #100e0b;
+  color: #e8e2d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  picture img { border-radius: .5rem; }
+  /* "auto" mode: no data-theme attribute, so match the OS here as well */
+  html:not([data-theme]) { background: #100e0b; color-scheme: dark; }
+}
+
+@media print {
+  picture source { display: none; }
+  #theme-toggle { display: none; }
+}
+
+</style>
+<script>
+(function(){try{
+  var m = localStorage.getItem('type-families-tutorial-theme') || 'auto';
+  var d = document.documentElement;
+  var wantDark = (m === 'dark') || (m === 'auto' &&
+      window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (m === 'dark' || m === 'light') { d.setAttribute('data-theme', m); }
+  d.style.background = wantDark ? '#100e0b' : '#fbf9f4';
+  d.style.colorScheme = wantDark ? 'dark' : 'light';
+}catch(e){}})();
+</script>
+</head>
+<body id="top">
+<header class="mdview-bar"><span>04-datakinds.md</span><a href="#page-bottom">bottom</a></header>
+<h1 id="datakinds-the-same-data-one-level-up"><code>DataKinds</code>: the same <code>data</code>, one level up</h1>
+<p><picture><source srcset="assets/img/dark/datakinds-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/img/datakinds.png" alt="one declaration, two worlds"/></picture></p>
+<p>Here is <code>Player</code> again:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">Player</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">X</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">O</span></code></pre></div>
+<p>With the <code>DataKinds</code> extension enabled, this <strong>single line</strong> now gives you two
+parallel worlds:</p>
+<table>
+<thead>
+<tr>
+<th>value level</th>
+<th>type level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X  :: Player</code></td>
+<td><code>&#39;X  :: Player</code></td>
+</tr>
+<tr>
+<td><code>O  :: Player</code></td>
+<td><code>&#39;O  :: Player</code></td>
+</tr>
+<tr>
+<td><code>Player :: Type</code></td>
+<td><code>Player :: Type</code> — the <em>kind</em></td>
+</tr>
+</tbody>
+</table>
+<p>The quote <code>&#39;</code> means &ldquo;the promoted constructor&rdquo;. <code>Player</code> has become a <strong>kind</strong>;
+<code>&#39;X</code> and <code>&#39;O</code> are <strong>types</strong>.</p>
+<h2 id="promotion-is-free-and-erased">Promotion is free and erased</h2>
+<p>There is no second declaration and no run-time cost. Promoted constructors are
+types, and types are deleted before your program runs. You cannot print <code>&#39;X</code>;
+you can only <em>talk about it</em> in signatures.</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">Proxy</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">Proxy</span></code></pre></div>
+<p><code>Proxy p</code> carries no data. Its only job is to put <code>p</code> in a function signature.</p>
+<h2 id="the-singleton-a-value-proof-of-a-type">The singleton: a value proof of a type</h2>
+<p>The problem: <code>Proxy &#39;X</code> tells GHC something, but at runtime it is
+indistinguishable from <code>Proxy &#39;O</code> — it is empty.</p>
+<p>So we build a <strong>singleton</strong>: a data type with exactly one value per promoted
+type.</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Player</span><span class="p">)</span><span class="w"> </span><span class="kr">where</span>
+<span class="w">  </span><span class="kt">PX</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="kt">'X</span><span class="w">      </span><span class="c1">-- "here is the proof that p is 'X"</span>
+<span class="w">  </span><span class="kt">PO</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="kt">'O</span><span class="w">      </span><span class="c1">-- "here is the proof that p is 'O"</span></code></pre></div>
+<p>Read the constructors as sentences. <code>PX</code> <em>is</em> the proof that its index is <code>&#39;X</code>;
+there is no other way to make a <code>PlayerRep &#39;X</code>. The value and the type cannot
+disagree, by construction.</p>
+<h2 id="case-on-a-singleton-refines-the-type"><code>case</code> on a singleton refines the type</h2>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">toPlayer</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Player</span>
+<span class="nf">toPlayer</span><span class="w"> </span><span class="kt">PX</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">X</span>
+<span class="nf">toPlayer</span><span class="w"> </span><span class="kt">PO</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">O</span></code></pre></div>
+<p>In the <code>PX</code> branch, GHC now knows <code>p ~ &#39;X</code>. Matching a singleton <strong>brings type
+information back into the function body</strong>. That is what singletons are <em>for</em>.</p>
+<h2 id="the-asymmetry-you-must-feel">The asymmetry you must feel</h2>
+<p>Going one way is easy. The other way is impossible:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">toPlayer</span><span class="w">   </span><span class="ow">::</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Player</span><span class="w">   </span><span class="c1">-- ✅ fine</span>
+<span class="nf">fromPlayer</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Player</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="n">p</span><span class="w">   </span><span class="c1">-- ⊗ cannot be written</span></code></pre></div>
+<p>Try it:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">fromPlayer</span><span class="w"> </span><span class="kt">X</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">PX</span><span class="w">   </span><span class="c1">-- • Couldn't match type 'X with p</span>
+<span class="nf">fromPlayer</span><span class="w"> </span><span class="kt">O</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">PO</span></code></pre></div>
+<p>Why? The argument is a <strong>runtime</strong> value: it might be <code>X</code> or <code>O</code>. The result
+type <code>PlayerRep p</code> names a type that <strong>the caller chose in advance</strong>. A function
+cannot conjure a type out of a value.</p>
+<blockquote>
+<p><strong>The whole rest of the tutorial lives in that asymmetry.</strong></p>
+<ul>
+<li>To <em>use</em> a type-level fact, carry a singleton (<strong>pages 5–7</strong>).</li>
+<li>To <em>hide</em> an unknown type until you look at it, use an existential
+(<strong>page 8</strong>).</li>
+</ul>
+</blockquote>
+<hr/>
+<nav class="mdview-nav"><a href="03-classes-families.html">← Previous</a> · <a href="README.html">Contents</a> · <a href="05-gadts.html">Next: GADTs →</a><a class="mdview-top" href="#top">top</a><span id="page-bottom"></span></nav>
+<script>
+
+(function () {
+  var KEY = 'type-families-tutorial-theme';
+  var root = document.documentElement;
+  var modes = ['auto', 'light', 'dark'];
+  var labels = { auto: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' };
+
+  function stored() {
+    try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; }
+  }
+  function apply(mode) {
+    if (mode === 'auto') { root.removeAttribute('data-theme'); }
+    else { root.setAttribute('data-theme', mode); }
+
+    var wantDark = (mode === 'dark') ||
+      (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    // Set the page background INLINE. Inline styles beat every stylesheet rule,
+    // so this cannot lose a specificity battle with mdview's own CSS.
+    var bg = wantDark ? '#100e0b' : '#fbf9f4';
+    var fg = wantDark ? '#e8e2d6' : '#1f1b16';
+    root.style.background = bg;
+    root.style.backgroundImage = 'none';
+    if (document.body) {
+      document.body.style.background = bg;
+      document.body.style.backgroundImage = 'none';
+      document.body.style.color = fg;
+    }
+
+    root.style.colorScheme = wantDark ? 'dark' : 'light';
+    var btn = document.getElementById('theme-toggle');
+    if (btn) { btn.textContent = labels[mode]; btn.title = 'Click to change: auto / light / dark'; }
+    swapImages(mode);
+  }
+  // Pick the matching diagram variant, overriding the <source> media query.
+  function swapImages(mode) {
+    var pics = document.querySelectorAll('picture');
+    for (var i = 0; i < pics.length; i++) {
+      var img = pics[i].querySelector('img');
+      var src = pics[i].querySelector('source');
+      if (!img || !src) continue;
+      if (!img.dataset.light) { img.dataset.light = img.getAttribute('src'); }
+      if (!img.dataset.dark) {
+        img.dataset.dark = src.getAttribute('srcset');
+      }
+      var wantDark = (mode === 'dark') ||
+        (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      img.setAttribute('src', wantDark ? img.dataset.dark : img.dataset.light);
+      // the media query must not fight an explicit choice
+      if (mode === 'dark') { src.setAttribute('media', 'not all'); }
+      else if (mode === 'light') { src.setAttribute('media', 'not all'); }
+      else { src.setAttribute('media', '(prefers-color-scheme: dark)'); }
+    }
+  }
+
+  var mode = stored();
+  apply(mode);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.createElement('button');
+    btn.id = 'theme-toggle';
+    btn.type = 'button';
+    btn.textContent = labels[mode];
+    btn.title = 'Click to change: auto / light / dark';
+    btn.addEventListener('click', function () {
+      mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+      try { localStorage.setItem(KEY, mode); } catch (e) {}
+      apply(mode);
+    });
+    document.body.appendChild(btn);
+    apply(mode);
+  });
+
+  // keep "auto" in sync when the OS setting changes
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      if (stored() === 'auto' && !root.hasAttribute('data-theme')) { swapImages('auto'); }
+    });
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>

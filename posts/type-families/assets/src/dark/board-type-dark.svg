@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#14120f"/>
+  <text x="24" y="30" font-size="13" font-weight="bold" fill="#b8ae9f">the board, as a kind-[Cell] type</text>
+  <text x="24" y="58" font-size="13" fill="#5ec8bd" font-family="monospace">'[ 'Taken 'X, 'Taken 'X, 'Taken 'X, 'Open, 'Open, 'Open, 'Open, 'Open, 'Open ]</text>
+
+  <g>
+    <rect x="24" y="84" width="54" height="54" fill="#221e19" stroke="#3a332b"/><text x="46" y="118" font-size="16" fill="#5ec8bd">X</text>
+    <rect x="78" y="84" width="54" height="54" fill="#221e19" stroke="#3a332b"/><text x="100" y="118" font-size="16" fill="#5ec8bd">X</text>
+    <rect x="132" y="84" width="54" height="54" fill="#221e19" stroke="#3a332b"/><text x="154" y="118" font-size="16" fill="#5ec8bd">X</text>
+    <rect x="24" y="138" width="54" height="54" fill="#2b2620" stroke="#3a332b"/><text x="46" y="172" font-size="16" fill="#b8ae9f">·</text>
+    <rect x="78" y="138" width="54" height="54" fill="#2b2620" stroke="#3a332b"/><text x="100" y="172" font-size="16" fill="#b8ae9f">·</text>
+    <rect x="132" y="138" width="54" height="54" fill="#2b2620" stroke="#3a332b"/><text x="154" y="172" font-size="16" fill="#b8ae9f">·</text>
+    <rect x="24" y="192" width="54" height="54" fill="#2b2620" stroke="#3a332b"/><text x="46" y="226" font-size="16" fill="#b8ae9f">·</text>
+    <rect x="78" y="192" width="54" height="54" fill="#2b2620" stroke="#3a332b"/><text x="100" y="226" font-size="16" fill="#b8ae9f">·</text>
+    <rect x="132" y="192" width="54" height="54" fill="#2b2620" stroke="#3a332b"/><text x="154" y="226" font-size="16" fill="#b8ae9f">·</text>
+  </g>
+
+  <path d="M230 160 L320 160" stroke="#5ec8bd" stroke-width="2" marker-end="url(#c1)"/>
+  <defs><marker id="c1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 z" fill="#5ec8bd"/></marker></defs>
+  <text x="228" y="146" font-size="12" fill="#b8ae9f">mirror</text>
+
+  <rect x="340" y="70" width="352" height="190" rx="10" fill="#2e211a" stroke="#3a332b"/>
+  <text x="360" y="98" font-size="13" fill="#e8e2d6" font-family="monospace">data Rep (b :: [Cell]) where</text>
+  <text x="360" y="122" font-size="13" fill="#e8e2d6" font-family="monospace">  RNil  :: Rep '[]</text>
+  <text x="360" y="146" font-size="13" fill="#e8e2d6" font-family="monospace">  RCons :: CellRep c   -&gt; Rep cs</text>
+  <text x="360" y="170" font-size="13" fill="#e8e2d6" font-family="monospace">        -&gt; Rep (c ': cs)</text>
+  <text x="360" y="204" font-size="12" fill="#b8ae9f">one value per type — a <tspan font-weight="bold">singleton</tspan> for a board.</text>
+  <text x="360" y="228" font-size="12" fill="#b8ae9f">Building it pins the board: a wrong cell no longer</text>
+  <text x="360" y="248" font-size="12" fill="#b8ae9f">typechecks.</text>
+</svg>

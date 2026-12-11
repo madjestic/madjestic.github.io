@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#fbf9f4"/>
+  <rect x="30" y="40" width="200" height="60" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="52" y="78" font-size="14" font-family="monospace" fill="#0f766e">Winner XRow</text>
+
+  <path d="M236 70 L300 70" stroke="#b0451b" stroke-width="2" marker-end="url(#d1)"/>
+  <defs><marker id="d1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 z" fill="#b0451b"/></marker></defs>
+  <text x="236" y="56" font-size="12" fill="#6b6257">reduce</text>
+
+  <rect x="306" y="40" width="180" height="60" rx="10" fill="#fff4ea" stroke="#e2ddd2"/>
+  <text x="328" y="78" font-size="14" font-family="monospace" fill="#b0451b">'Just 'X</text>
+
+  <text x="510" y="78" font-size="13" fill="#6b6257">computed by the compiler</text>
+
+  <rect x="30" y="140" width="660" height="120" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="50" y="168" font-size="13" font-family="monospace" fill="#0f766e">type family Winner (b :: [Cell]) :: Maybe Player where</text>
+  <text x="50" y="192" font-size="12" font-family="monospace" fill="#1f1b16">  Winner (a ': b ': c ': rest) = Line a b c</text>
+  <text x="50" y="214" font-size="12" font-family="monospace" fill="#1f1b16">  Winner _                     = 'Nothing</text>
+  <text x="50" y="244" font-size="12" fill="#6b6257">flat patterns, top to bottom · catch-all keeps the family total</text>
+
+  <text x="30" y="284" font-size="12" fill="#6b6257">result is a type, so it is erased; only the fact that it checked survives</text>
+</svg>

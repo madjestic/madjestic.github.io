@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#fbf9f4"/>
+
+  <text x="24" y="32" font-size="17" font-weight="bold" fill="#1f1b16">value level</text>
+  <rect x="24" y="46" width="320" height="150" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="44" y="80" font-size="15" fill="#0f766e" font-family="monospace">data Player = X | O</text>
+  <circle cx="70" cy="130" r="10" fill="#0f766e"/>
+  <circle cx="130" cy="130" r="10" fill="#b0451b"/>
+  <text x="62" y="163" font-size="13" fill="#6b6257" font-family="monospace">X</text>
+  <text x="122" y="163" font-size="13" fill="#6b6257" font-family="monospace">O</text>
+  <text x="44" y="185" font-size="12" fill="#6b6257">values exist in memory at run time</text>
+
+  <path d="M360 120 L420 120" stroke="#0f766e" stroke-width="2" marker-end="url(#a1)"/>
+  <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 z" fill="#0f766e"/></marker></defs>
+  <text x="345" y="105" font-size="12" fill="#6b6257">DataKinds</text>
+
+  <text x="440" y="32" font-size="17" font-weight="bold" fill="#1f1b16">type level</text>
+  <rect x="440" y="46" width="256" height="150" rx="10" fill="#fff4ea" stroke="#e2ddd2"/>
+  <text x="460" y="80" font-size="15" fill="#b0451b" font-family="monospace">Player :: Type</text>
+  <text x="474" y="110" font-size="15" fill="#0f766e" font-family="monospace">'X :: Player</text>
+  <text x="474" y="134" font-size="15" fill="#b0451b" font-family="monospace">'O :: Player</text>
+  <text x="460" y="178" font-size="12" fill="#6b6257">types are erased before run time</text>
+
+  <text x="24" y="248" font-size="13" fill="#6b6257">a type names a set of values — and, after promotion, is itself</text>
+  <text x="24" y="270" font-size="13" fill="#6b6257">something a program (the type checker) can have values of</text>
+</svg>

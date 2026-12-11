@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#fbf9f4"/>
+  <rect x="30" y="40" width="300" height="120" rx="10" fill="#fff4ea" stroke="#e2ddd2"/>
+  <text x="50" y="70" font-size="15" font-weight="bold" fill="#b0451b">type family</text>
+  <text x="50" y="100" font-size="14" fill="#1f1b16" font-family="monospace">Not 'X  =  'O</text>
+  <text x="50" y="124" font-size="14" fill="#1f1b16" font-family="monospace">Not 'O  =  'X</text>
+  <text x="50" y="148" font-size="12" fill="#6b6257">returns a <tspan font-weight="bold">type</tspan>; solved at compile time</text>
+
+  <rect x="390" y="40" width="300" height="120" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="410" y="70" font-size="15" font-weight="bold" fill="#0f766e">type class</text>
+  <text x="410" y="100" font-size="14" fill="#1f1b16" font-family="monospace">class Playerish p where</text>
+  <text x="410" y="124" font-size="14" fill="#1f1b16" font-family="monospace">  pName :: p -&gt; String</text>
+  <text x="410" y="148" font-size="12" fill="#6b6257">returns <tspan font-weight="bold">methods</tspan>; passed at run time</text>
+
+  <line x1="30" y1="196" x2="690" y2="196" stroke="#ece7dc"/>
+  <text x="30" y="228" font-size="14" fill="#1f1b16">Both are lookup tables keyed by type.</text>
+  <text x="30" y="252" font-size="14" fill="#6b6257">Only the family can produce a <tspan fill="#b0451b" font-weight="bold">different type</tspan>.</text>
+  <text x="30" y="276" font-size="13" fill="#6b6257" font-family="monospace">class Flip p where { type Flipped p; flipP :: p -&gt; Flipped p }</text>
+</svg>

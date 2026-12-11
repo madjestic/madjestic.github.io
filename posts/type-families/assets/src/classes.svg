@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#fbf9f4"/>
+  <rect x="240" y="24" width="240" height="64" rx="10" fill="#0f766e"/>
+  <text x="270" y="52" font-size="15" fill="#d7f2ee" font-family="monospace">class HasWinner a</text>
+  <text x="270" y="74" font-size="13" fill="#d7f2ee" font-family="monospace">winner :: a -&gt; Maybe Player</text>
+
+  <path d="M300 88 L180 150" stroke="#5a5147" stroke-width="2" marker-end="url(#b1)"/>
+  <path d="M420 88 L540 150" stroke="#5a5147" stroke-width="2" marker-end="url(#b1)"/>
+  <defs><marker id="b1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 z" fill="#5a5147"/></marker></defs>
+
+  <rect x="60" y="150" width="240" height="70" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="80" y="176" font-size="14" fill="#1f1b16" font-family="monospace">instance HasWinner ListBoard</text>
+  <text x="80" y="200" font-size="12" fill="#6b6257">a board stored as [Cell]</text>
+
+  <rect x="420" y="150" width="240" height="70" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="440" y="176" font-size="14" fill="#1f1b16" font-family="monospace">instance HasWinner TextBoard</text>
+  <text x="440" y="200" font-size="12" fill="#6b6257">a board stored as String</text>
+
+  <text x="60" y="256" font-size="13" fill="#6b6257">announce :: HasWinner a =&gt; String -&gt; a -&gt; IO ()</text>
+  <text x="60" y="278" font-size="13" fill="#6b6257">written once, works for every instance — even ones written later</text>
+</svg>

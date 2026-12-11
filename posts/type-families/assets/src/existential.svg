@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#fbf9f4"/>
+  <rect x="40" y="40" width="300" height="120" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <text x="60" y="70" font-size="13" fill="#6b6257">a value of type</text>
+  <text x="60" y="100" font-size="15" font-family="monospace" fill="#1f1b16">SomeBoardOf b</text>
+  <text x="60" y="130" font-size="13" fill="#0f766e" font-family="monospace">Result (Winner b)</text>
+  <rect x="52" y="46" width="276" height="108" rx="10" fill="none" stroke="#b0451b" stroke-dasharray="5 4"/>
+
+  <rect x="380" y="40" width="300" height="120" rx="12" fill="#fff4ea" stroke="#e2ddd2"/>
+  <text x="400" y="70" font-size="15" font-family="monospace" fill="#1f1b16">SomeBoard</text>
+  <text x="400" y="98" font-size="12" fill="#6b6257">the tag <tspan font-family="monospace">b</tspan> is sealed:</text>
+  <text x="400" y="120" font-size="12" fill="#6b6257">consumers cannot name it,</text>
+  <text x="400" y="142" font-size="12" fill="#6b6257">so they cannot ask the wrong question</text>
+
+  <path d="M346 100 L374 100" stroke="#0f766e" stroke-width="2" marker-end="url(#e1)"/>
+  <defs><marker id="e1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <path d="M0,0 L8,4 L0,8 z" fill="#0f766e"/></marker></defs>
+
+  <rect x="40" y="188" width="640" height="86" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="60" y="216" font-size="13" fill="#1f1b16" font-family="monospace">withBoard :: (forall b. SomeBoardOf b -&gt; r) -&gt; SomeBoard -&gt; r</text>
+  <text x="60" y="242" font-size="12" fill="#6b6257">consumer must work for <tspan font-family="monospace">every</tspan> b — that is the safety</text>
+  <text x="60" y="262" font-size="12" fill="#6b6257">result type must not mention b — that is the limitation</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#fbf9f4"/>
+  <text x="24" y="32" font-size="13" fill="#6b6257">each constructor returns its own instance of the type</text>
+  <rect x="24" y="44" width="672" height="180" rx="10" fill="#f1ede4" stroke="#e2ddd2"/>
+  <text x="44" y="76" font-size="14" fill="#0f766e" font-family="monospace">data Expr a where</text>
+  <text x="44" y="102" font-size="14" fill="#1f1b16" font-family="monospace">  Lit    :: Int -&gt; Expr Int</text>
+  <text x="44" y="126" font-size="14" fill="#1f1b16" font-family="monospace">  Add    :: Expr Int -&gt; Expr Int -&gt; Expr Int</text>
+  <text x="44" y="150" font-size="14" fill="#1f1b16" font-family="monospace">  IsZero :: Expr Int -&gt; Expr Bool</text>
+  <text x="44" y="174" font-size="14" fill="#b0451b" font-family="monospace">  If     :: Expr Bool -&gt; Expr a -&gt; Expr a -&gt; Expr a</text>
+  <circle cx="620" cy="168" r="10" fill="none" stroke="#ff0000" opacity="0"/>
+  <text x="44" y="206" font-size="12" fill="#6b6257">match Lit  → GHC knows a ~ Int   |   match IsZero → a ~ Bool</text>
+  <text x="24" y="252" font-size="14" fill="#1f1b16" font-family="monospace">eval :: Expr a -&gt; a</text>
+  <text x="24" y="278" font-size="13" fill="#6b6257">total: no Maybe, no undefined — ill-typed expressions cannot be written</text>
+</svg>

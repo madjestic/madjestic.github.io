@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>06-boards-as-types.md</title>
+<style>
+:root{
+  --bg:#fbf9f4; --fg:#1f1b16; --muted:#6b6257; --accent:#0f766e;
+  --panel:#f1ede4; --border:#e2ddd2; --code-bg:#f4f1ea;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#100e0b; --fg:#e8e2d6; --muted:#a49a8c; --accent:#5ec8bd;
+         --panel:#1a1713; --border:#2a2620; --code-bg:#191612; }
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{
+  margin:0 auto; padding:3rem 1.25rem 6rem; max-width:46rem;
+  background:var(--bg); color:var(--fg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+header.mdview-bar{
+  display:flex; gap:.75rem; align-items:center; justify-content:space-between;
+  max-width:46rem; margin:0 auto 2rem; padding:.5rem .75rem;
+  font-size:.8rem; color:var(--muted);
+  border:1px solid var(--border); border-radius:.6rem; background:var(--panel);
+}
+header.mdview-bar span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+header.mdview-bar a{color:var(--accent); text-decoration:none; white-space:nowrap}
+h1,h2,h3,h4{line-height:1.25; font-weight:650; margin:2.2rem 0 .8rem}
+h1{font-size:2rem; margin-top:0; letter-spacing:-.02em}
+h2{font-size:1.45rem; border-bottom:1px solid var(--border); padding-bottom:.3rem}
+h3{font-size:1.18rem}
+a{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+img{max-width:100%; height:auto; border-radius:.4rem}
+code,kbd,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-size:.88em; background:var(--code-bg); padding:.15em .35em; border-radius:.3rem}
+pre{background:var(--code-bg); padding:1rem; border-radius:.5rem; overflow:auto;
+    border:1px solid var(--border)}
+pre code{background:none; padding:0}
+blockquote{margin:1.2rem 0; padding:.2rem 1rem; color:var(--muted);
+           border-left:3px solid var(--accent)}
+table{border-collapse:collapse; width:100%; margin:1.2rem 0; font-size:.94rem}
+th,td{border:1px solid var(--border); padding:.5rem .7rem; text-align:left}
+th{background:var(--panel)}
+hr{border:none; border-top:1px solid var(--border); margin:2.5rem 0}
+ul,ol{padding-left:1.4rem}
+li{margin:.25rem 0}
+li input[type=checkbox]{margin-right:.4rem}
+img{display:block; margin:1rem 0}
+nav.toc{max-width:46rem; margin:0 auto 2rem; padding:1rem 1.2rem;
+        border:1px solid var(--border); border-radius:.6rem; background:var(--panel);
+        font-size:.9rem}
+nav.toc strong{display:block; margin-bottom:.4rem; color:var(--muted);
+               text-transform:uppercase; letter-spacing:.06em; font-size:.72rem}
+nav.toc ul{list-style:none; padding-left:0; margin:0}
+nav.toc li{margin:.15rem 0}
+nav.toc a{text-decoration:none}
+nav.toc .lvl3{padding-left:1rem; font-size:.85rem}
+@media print{ header.mdview-bar, nav.toc{display:none} body{padding:0; max-width:none} }
+</style>
+<style>
+.hll { background-color: #ffffcc }
+.c { color: #3D7B7B; font-style: italic } /* Comment */
+.err { border: 1px solid #F00 } /* Error */
+.k { color: #008000; font-weight: bold } /* Keyword */
+.o { color: #666 } /* Operator */
+.ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.cp { color: #9C6500 } /* Comment.Preproc */
+.cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.gd { color: #A00000 } /* Generic.Deleted */
+.ge { font-style: italic } /* Generic.Emph */
+.ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.gr { color: #E40000 } /* Generic.Error */
+.gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.gi { color: #008400 } /* Generic.Inserted */
+.go { color: #717171 } /* Generic.Output */
+.gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.gs { font-weight: bold } /* Generic.Strong */
+.gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.gt { color: #04D } /* Generic.Traceback */
+.kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.kp { color: #008000 } /* Keyword.Pseudo */
+.kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.kt { color: #B00040 } /* Keyword.Type */
+.m { color: #666 } /* Literal.Number */
+.s { color: #BA2121 } /* Literal.String */
+.na { color: #687822 } /* Name.Attribute */
+.nb { color: #008000 } /* Name.Builtin */
+.nc { color: #00F; font-weight: bold } /* Name.Class */
+.no { color: #800 } /* Name.Constant */
+.nd { color: #A2F } /* Name.Decorator */
+.ni { color: #717171; font-weight: bold } /* Name.Entity */
+.ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.nf { color: #00F } /* Name.Function */
+.nl { color: #767600 } /* Name.Label */
+.nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.nt { color: #008000; font-weight: bold } /* Name.Tag */
+.nv { color: #19177C } /* Name.Variable */
+.ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.w { color: #BBB } /* Text.Whitespace */
+.mb { color: #666 } /* Literal.Number.Bin */
+.mf { color: #666 } /* Literal.Number.Float */
+.mh { color: #666 } /* Literal.Number.Hex */
+.mi { color: #666 } /* Literal.Number.Integer */
+.mo { color: #666 } /* Literal.Number.Oct */
+.sa { color: #BA2121 } /* Literal.String.Affix */
+.sb { color: #BA2121 } /* Literal.String.Backtick */
+.sc { color: #BA2121 } /* Literal.String.Char */
+.dl { color: #BA2121 } /* Literal.String.Delimiter */
+.sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.s2 { color: #BA2121 } /* Literal.String.Double */
+.se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.sh { color: #BA2121 } /* Literal.String.Heredoc */
+.si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.sx { color: #008000 } /* Literal.String.Other */
+.sr { color: #A45A77 } /* Literal.String.Regex */
+.s1 { color: #BA2121 } /* Literal.String.Single */
+.ss { color: #19177C } /* Literal.String.Symbol */
+.bp { color: #008000 } /* Name.Builtin.Pseudo */
+.fm { color: #00F } /* Name.Function.Magic */
+.vc { color: #19177C } /* Name.Variable.Class */
+.vg { color: #19177C } /* Name.Variable.Global */
+.vi { color: #19177C } /* Name.Variable.Instance */
+.vm { color: #19177C } /* Name.Variable.Magic */
+.il { color: #666 } /* Literal.Number.Integer.Long */
+
+.nf { color: #5b8dd9 }                 /* function names: lighter blue */
+@media (prefers-color-scheme: dark) {
+  .nf { color: #8fb8ec }               /* lighter still on the dark theme */
+}
+html[data-theme="light"] .nf { color: #5b8dd9 }
+html[data-theme="dark"] .nf  { color: #8fb8ec }
+
+/* Module names in `import Project.FlappyBirdTutorial` are also pure #00F + bold;
+   give them the same lighter blue, and drop the bold so the line reads evenly. */
+.nn { color: #3f6cb0; font-weight: normal }
+@media (prefers-color-scheme: dark) {
+  .nn { color: #7ea9e0 }
+}
+html[data-theme="light"] .nn { color: #3f6cb0 }
+html[data-theme="dark"] .nn  { color: #7ea9e0 }
+
+
+picture { display: block; margin: 1rem 0; }
+picture img { margin: 0; }
+
+/* ---- bottom navigation panel (mirrors header.mdview-bar) ---- */
+nav.mdview-nav {
+  display: flex; gap: .75rem; align-items: center; justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  max-width: 46rem; margin: 2.5rem auto 0; padding: .5rem .75rem;
+  font-size: .8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: .6rem; background: var(--panel);
+}
+/* "top" is pinned to the right edge, mirroring the header's right-hand link,
+   without disturbing the centred Previous / Contents / Next group. */
+nav.mdview-nav > .mdview-top {
+  position: absolute; right: .75rem; top: 50%; transform: translateY(-50%);
+}
+@media (max-width: 34rem) {
+  nav.mdview-nav > .mdview-top { position: static; transform: none; }
+}
+nav.mdview-nav a {
+  color: var(--accent); text-decoration: none; white-space: nowrap;
+  padding: .1rem .15rem; border-radius: .25rem;
+}
+nav.mdview-nav a:hover, nav.mdview-nav a:focus {
+  text-decoration: underline; text-underline-offset: 2px;
+}
+
+/* ---- mirrored bar at the end of the page ---- */
+/* Standalone footer (pages with no Previous / Contents / Next panel) is styled
+   like the nav panel so the "top" link lands in the same right-hand spot. */
+footer.mdview-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem;
+  position: relative;
+  max-width: 46rem; margin: 2.5rem auto 0; padding: .5rem .75rem;
+  font-size: .8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: .6rem; background: var(--panel);
+}
+footer.mdview-bar a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+footer.mdview-bar a:hover { text-decoration: underline; text-underline-offset: 2px; }
+footer.mdview-bar > .mdview-top { margin-left: auto; }
+
+/* ---- theme toggle button ---- */
+#theme-toggle {
+  position: fixed; top: .75rem; right: .75rem; z-index: 9999;
+  font: inherit; font-size: .72rem; line-height: 1;
+  padding: .5rem .65rem; cursor: pointer;
+  color: var(--muted); background: var(--panel);
+  border: 1px solid var(--border); border-radius: .5rem;
+  opacity: .55; transition: opacity .15s;
+}
+#theme-toggle:hover, #theme-toggle:focus { opacity: 1; }
+
+/* ---- explicit override: just restate mdview's own variables ---- */
+/* mdview paints only the body, which is a centred 46rem column. The area
+   outside it is the bare root element, and with color-scheme:dark the
+   browser paints that canvas dark no matter what --bg says. Style it
+   explicitly so the surround matches the page theme. */
+html { background: var(--bg); }
+html[data-theme="light"], html[data-theme="light"] body {
+  --bg:#fbf9f4; --fg:#1f1b16; --muted:#6b6257; --accent:#0f766e;
+  --panel:#f1ede4; --border:#e2ddd2; --code-bg:#f4f1ea;
+  color-scheme: light;
+  background-color: #fbf9f4;
+  color: #1f1b16;
+}
+html[data-theme="dark"], html[data-theme="dark"] body {
+  --bg:#100e0b; --fg:#e8e2d6; --muted:#a49a8c; --accent:#5ec8bd;
+  --panel:#1a1713; --border:#2a2620; --code-bg:#191612;
+  color-scheme: dark;
+  background-color: #100e0b;
+  color: #e8e2d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  picture img { border-radius: .5rem; }
+  /* "auto" mode: no data-theme attribute, so match the OS here as well */
+  html:not([data-theme]) { background: #100e0b; color-scheme: dark; }
+}
+
+@media print {
+  picture source { display: none; }
+  #theme-toggle { display: none; }
+}
+
+</style>
+<script>
+(function(){try{
+  var m = localStorage.getItem('type-families-tutorial-theme') || 'auto';
+  var d = document.documentElement;
+  var wantDark = (m === 'dark') || (m === 'auto' &&
+      window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (m === 'dark' || m === 'light') { d.setAttribute('data-theme', m); }
+  d.style.background = wantDark ? '#100e0b' : '#fbf9f4';
+  d.style.colorScheme = wantDark ? 'dark' : 'light';
+}catch(e){}})();
+</script>
+</head>
+<body id="top">
+<header class="mdview-bar"><span>06-boards-as-types.md</span><a href="#page-bottom">bottom</a></header>
+<h1 id="boards-as-types">Boards as types</h1>
+<p><picture><source srcset="assets/img/dark/board-type-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/img/board-type.png" alt="the board becomes a type; the mirror makes it usable"/></picture></p>
+<p>Now we stop <em>shaping</em> the board and start <em>storing</em> it in the type.</p>
+<h2 id="the-pieces-promoted">The pieces, promoted</h2>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">Player</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">X</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">O</span>
+
+<span class="kr">data</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">Taken</span><span class="w"> </span><span class="kt">Player</span>
+<span class="w">          </span><span class="o">|</span><span class="w"> </span><span class="kt">Open</span></code></pre></div>
+<p>With <code>DataKinds</code>, a cell is a type: <code>Taken &#39;X</code>, <code>Taken &#39;O</code>, <code>&#39;Open</code>.</p>
+<p>And <code>DataKinds</code> promotes the <strong>list syntax</strong> too: <code>&#39;[a, b, c]</code> is a type-level
+list. So a whole board is a type:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">type</span><span class="w"> </span><span class="kt">XWins</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">'[ 'Taken 'X, 'Taken 'X, 'Taken 'X</span>
+<span class="kt">             , 'Open,     'Taken 'O, 'Open</span>
+<span class="kt">             , 'Open,     'Open,     'Taken 'O ]</span></code></pre></div>
+<p>This is the biggest mental step in the deck. <code>XWins</code> is not a value that
+happens to be shaped like a board. It <strong>is</strong> a type, of kind <code>[Cell]</code>, and
+<code>&#39;[...]</code> is its syntax.</p>
+<h2 id="the-catch-types-are-erased">The catch: types are erased</h2>
+<p>You cannot print a type, compare it, or store it. If you want to <em>use</em> a
+type-level board, you need a <strong>value-level mirror</strong>: one value per type, with
+the same shape.</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">Rep</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[</span><span class="kt">Cell</span><span class="p">])</span><span class="w"> </span><span class="kr">where</span>
+<span class="w">  </span><span class="kt">RNil</span><span class="w">  </span><span class="ow">::</span><span class="w"> </span><span class="kt">Rep</span><span class="w"> </span><span class="kt">'[]</span>
+<span class="w">  </span><span class="kt">RCons</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">CellRep</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Rep</span><span class="w"> </span><span class="n">cs</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Rep</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="kt">':</span><span class="w"> </span><span class="n">cs</span><span class="p">)</span>
+
+<span class="kr">data</span><span class="w"> </span><span class="kt">CellRep</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Cell</span><span class="p">)</span><span class="w"> </span><span class="kr">where</span>
+<span class="w">  </span><span class="kt">RTaken</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">CellRep</span><span class="w"> </span><span class="p">(</span><span class="kt">'Taken</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+<span class="w">  </span><span class="kt">ROpen</span><span class="w">  </span><span class="ow">::</span><span class="w"> </span><span class="kt">CellRep</span><span class="w"> </span><span class="kt">'Open</span>
+
+<span class="kr">data</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Player</span><span class="p">)</span><span class="w"> </span><span class="kr">where</span>
+<span class="w">  </span><span class="kt">PX</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="kt">'X</span>
+<span class="w">  </span><span class="kt">PO</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">PlayerRep</span><span class="w"> </span><span class="kt">'O</span></code></pre></div>
+<p>Read <code>RCons</code> as: &ldquo;if you have a mirror of cell <code>c</code>, and a mirror of the rest
+<code>cs</code>, you have a mirror of the whole list <code>c &#39;: cs</code>&rdquo;.</p>
+<p><code>&#39;:</code> is the promoted list cons (from <code>TypeOperators</code>).</p>
+<h2 id="building-the-mirror-is-the-price-the-type-enforces-it">Building the mirror is the price; the type enforces it</h2>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">xWinsRep</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Rep</span><span class="w"> </span><span class="kt">XWins</span>
+<span class="nf">xWinsRep</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">RCons</span><span class="w"> </span><span class="p">(</span><span class="kt">RTaken</span><span class="w"> </span><span class="kt">PX</span><span class="p">)</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="kt">RCons</span><span class="w"> </span><span class="p">(</span><span class="kt">RTaken</span><span class="w"> </span><span class="kt">PX</span><span class="p">)</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="kt">RCons</span><span class="w"> </span><span class="p">(</span><span class="kt">RTaken</span><span class="w"> </span><span class="kt">PX</span><span class="p">)</span><span class="w"> </span><span class="o">$</span>
+<span class="w">           </span><span class="kt">RCons</span><span class="w"> </span><span class="kt">ROpen</span><span class="w">        </span><span class="o">$</span><span class="w"> </span><span class="kt">RCons</span><span class="w"> </span><span class="p">(</span><span class="kt">RTaken</span><span class="w"> </span><span class="kt">PO</span><span class="p">)</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="kt">RCons</span><span class="w"> </span><span class="kt">ROpen</span><span class="w">        </span><span class="o">$</span>
+<span class="w">           </span><span class="kt">RCons</span><span class="w"> </span><span class="kt">ROpen</span><span class="w">        </span><span class="o">$</span><span class="w"> </span><span class="kt">RCons</span><span class="w"> </span><span class="kt">ROpen</span><span class="w">        </span><span class="o">$</span><span class="w"> </span><span class="kt">RCons</span><span class="w"> </span><span class="p">(</span><span class="kt">RTaken</span><span class="w"> </span><span class="kt">PO</span><span class="p">)</span><span class="w"> </span><span class="o">$</span>
+<span class="w">           </span><span class="kt">RNil</span></code></pre></div>
+<p>Long, yes. But look at what the type <code>Rep XWins</code> <em>failed</em> to let you do. Change
+one mirror entry to <code>RTaken PO</code> and:</p>
+<pre><code>• Couldn&#39;t match type ‘&#39;X’ with ‘&#39;O’
+</code></pre>
+<p>The board&rsquo;s contents and its type can no longer disagree.</p>
+<blockquote>
+<p><strong>Try it!</strong></p>
+<p>In <code>code&#47;05-boards-as-types.hs</code>, change the third cell of <code>xWinsRep</code> from
+<code>(RTaken PX)</code> to <code>(RTaken PO)</code>. Read the error. That is a tic-tac-toe board
+that a type checker refused to build.</p>
+</blockquote>
+<h2 id="trying-to-copy-now-possible">Trying to copy — now possible</h2>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">render</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Rep</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">String</span><span class="w">            </span><span class="c1">-- "X.X...O" style</span>
+<span class="nf">grid</span><span class="w">   </span><span class="ow">::</span><span class="w"> </span><span class="kt">Rep</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">String</span><span class="w">            </span><span class="c1">-- 3 lines of 3</span></code></pre></div>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">render</span><span class="w"> </span><span class="kt">RNil</span><span class="w">         </span><span class="ow">=</span><span class="w"> </span><span class="s">""</span>
+<span class="nf">render</span><span class="w"> </span><span class="p">(</span><span class="kt">RCons</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">cs</span><span class="p">)</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="n">toCell</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="kt">:</span><span class="w"> </span><span class="n">render</span><span class="w"> </span><span class="n">cs</span></code></pre></div>
+<p>The two cases are <em>literally</em> &ldquo;empty&rdquo; and &ldquo;cons&rdquo; — the <code>Rep</code> type cannot hold
+anything else, so no fallback is needed.</p>
+<h2 id="what-is-still-missing">What is still missing</h2>
+<p><code>Rep b</code> mirrors the board, but <strong><code>b</code> could still be any shape</strong>. <code>render</code> takes
+a 3-cell board just as happily as a 9-cell one.</p>
+<p>And nobody can tell you the winner yet, because that is a question about the
+<em>shape and contents of a type</em>, not a runtime operation:</p>
+<blockquote>
+<p>&ldquo;Given this list of cell types, is there a row&#47;column&#47;diagonal of the same
+player type?&rdquo;</p>
+</blockquote>
+<p>Answering questions about types is exactly what a <strong>type family</strong> does.</p>
+<hr/>
+<nav class="mdview-nav"><a href="05-gadts.html">← Previous</a> · <a href="README.html">Contents</a> · <a href="07-type-families.html">Next: Type families →</a><a class="mdview-top" href="#top">top</a><span id="page-bottom"></span></nav>
+<script>
+
+(function () {
+  var KEY = 'type-families-tutorial-theme';
+  var root = document.documentElement;
+  var modes = ['auto', 'light', 'dark'];
+  var labels = { auto: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' };
+
+  function stored() {
+    try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; }
+  }
+  function apply(mode) {
+    if (mode === 'auto') { root.removeAttribute('data-theme'); }
+    else { root.setAttribute('data-theme', mode); }
+
+    var wantDark = (mode === 'dark') ||
+      (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    // Set the page background INLINE. Inline styles beat every stylesheet rule,
+    // so this cannot lose a specificity battle with mdview's own CSS.
+    var bg = wantDark ? '#100e0b' : '#fbf9f4';
+    var fg = wantDark ? '#e8e2d6' : '#1f1b16';
+    root.style.background = bg;
+    root.style.backgroundImage = 'none';
+    if (document.body) {
+      document.body.style.background = bg;
+      document.body.style.backgroundImage = 'none';
+      document.body.style.color = fg;
+    }
+
+    root.style.colorScheme = wantDark ? 'dark' : 'light';
+    var btn = document.getElementById('theme-toggle');
+    if (btn) { btn.textContent = labels[mode]; btn.title = 'Click to change: auto / light / dark'; }
+    swapImages(mode);
+  }
+  // Pick the matching diagram variant, overriding the <source> media query.
+  function swapImages(mode) {
+    var pics = document.querySelectorAll('picture');
+    for (var i = 0; i < pics.length; i++) {
+      var img = pics[i].querySelector('img');
+      var src = pics[i].querySelector('source');
+      if (!img || !src) continue;
+      if (!img.dataset.light) { img.dataset.light = img.getAttribute('src'); }
+      if (!img.dataset.dark) {
+        img.dataset.dark = src.getAttribute('srcset');
+      }
+      var wantDark = (mode === 'dark') ||
+        (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      img.setAttribute('src', wantDark ? img.dataset.dark : img.dataset.light);
+      // the media query must not fight an explicit choice
+      if (mode === 'dark') { src.setAttribute('media', 'not all'); }
+      else if (mode === 'light') { src.setAttribute('media', 'not all'); }
+      else { src.setAttribute('media', '(prefers-color-scheme: dark)'); }
+    }
+  }
+
+  var mode = stored();
+  apply(mode);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.createElement('button');
+    btn.id = 'theme-toggle';
+    btn.type = 'button';
+    btn.textContent = labels[mode];
+    btn.title = 'Click to change: auto / light / dark';
+    btn.addEventListener('click', function () {
+      mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+      try { localStorage.setItem(KEY, mode); } catch (e) {}
+      apply(mode);
+    });
+    document.body.appendChild(btn);
+    apply(mode);
+  });
+
+  // keep "auto" in sync when the OS setting changes
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      if (stored() === 'auto' && !root.hasAttribute('data-theme')) { swapImages('auto'); }
+    });
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>

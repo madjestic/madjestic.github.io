@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="300" fill="#14120f"/>
+  <text x="24" y="34" font-size="16" fill="#e8e2d6" font-family="monospace">data Player = X | O</text>
+
+  <rect x="30" y="70" width="300" height="150" rx="10" fill="#221e19" stroke="#3a332b"/>
+  <text x="50" y="96" font-size="13" font-weight="bold" fill="#b8ae9f">value level</text>
+  <text x="50" y="130" font-size="14" fill="#5ec8bd" font-family="monospace">X  :: Player</text>
+  <text x="50" y="156" font-size="14" fill="#f2a06b" font-family="monospace">O  :: Player</text>
+  <text x="50" y="196" font-size="12" fill="#b8ae9f">can be stored, printed, pattern-matched</text>
+
+  <rect x="390" y="70" width="300" height="150" rx="10" fill="#2e211a" stroke="#3a332b"/>
+  <text x="410" y="96" font-size="13" font-weight="bold" fill="#b8ae9f">type level</text>
+  <text x="410" y="130" font-size="14" fill="#5ec8bd" font-family="monospace">'X  :: Player</text>
+  <text x="410" y="156" font-size="14" fill="#f2a06b" font-family="monospace">'O  :: Player</text>
+  <text x="410" y="196" font-size="12" fill="#b8ae9f">can be used as a GADT index, in a type family</text>
+
+  <text x="180" y="152" font-size="26" fill="#b8ae9f">⇄</text>
+  <text x="24" y="256" font-size="13" fill="#b8ae9f">One declaration. Two worlds. The right-hand one is erased before your program runs,</text>
+  <text x="24" y="278" font-size="13" fill="#b8ae9f">so anything you need at run time must be mirrored as a <tspan font-family="monospace">singleton</tspan>.</text>
+</svg>

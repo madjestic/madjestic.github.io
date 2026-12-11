@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>05-gadts.md</title>
+<style>
+:root{
+  --bg:#fbf9f4; --fg:#1f1b16; --muted:#6b6257; --accent:#0f766e;
+  --panel:#f1ede4; --border:#e2ddd2; --code-bg:#f4f1ea;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#100e0b; --fg:#e8e2d6; --muted:#a49a8c; --accent:#5ec8bd;
+         --panel:#1a1713; --border:#2a2620; --code-bg:#191612; }
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{
+  margin:0 auto; padding:3rem 1.25rem 6rem; max-width:46rem;
+  background:var(--bg); color:var(--fg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+header.mdview-bar{
+  display:flex; gap:.75rem; align-items:center; justify-content:space-between;
+  max-width:46rem; margin:0 auto 2rem; padding:.5rem .75rem;
+  font-size:.8rem; color:var(--muted);
+  border:1px solid var(--border); border-radius:.6rem; background:var(--panel);
+}
+header.mdview-bar span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+header.mdview-bar a{color:var(--accent); text-decoration:none; white-space:nowrap}
+h1,h2,h3,h4{line-height:1.25; font-weight:650; margin:2.2rem 0 .8rem}
+h1{font-size:2rem; margin-top:0; letter-spacing:-.02em}
+h2{font-size:1.45rem; border-bottom:1px solid var(--border); padding-bottom:.3rem}
+h3{font-size:1.18rem}
+a{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+img{max-width:100%; height:auto; border-radius:.4rem}
+code,kbd,pre{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-size:.88em; background:var(--code-bg); padding:.15em .35em; border-radius:.3rem}
+pre{background:var(--code-bg); padding:1rem; border-radius:.5rem; overflow:auto;
+    border:1px solid var(--border)}
+pre code{background:none; padding:0}
+blockquote{margin:1.2rem 0; padding:.2rem 1rem; color:var(--muted);
+           border-left:3px solid var(--accent)}
+table{border-collapse:collapse; width:100%; margin:1.2rem 0; font-size:.94rem}
+th,td{border:1px solid var(--border); padding:.5rem .7rem; text-align:left}
+th{background:var(--panel)}
+hr{border:none; border-top:1px solid var(--border); margin:2.5rem 0}
+ul,ol{padding-left:1.4rem}
+li{margin:.25rem 0}
+li input[type=checkbox]{margin-right:.4rem}
+img{display:block; margin:1rem 0}
+nav.toc{max-width:46rem; margin:0 auto 2rem; padding:1rem 1.2rem;
+        border:1px solid var(--border); border-radius:.6rem; background:var(--panel);
+        font-size:.9rem}
+nav.toc strong{display:block; margin-bottom:.4rem; color:var(--muted);
+               text-transform:uppercase; letter-spacing:.06em; font-size:.72rem}
+nav.toc ul{list-style:none; padding-left:0; margin:0}
+nav.toc li{margin:.15rem 0}
+nav.toc a{text-decoration:none}
+nav.toc .lvl3{padding-left:1rem; font-size:.85rem}
+@media print{ header.mdview-bar, nav.toc{display:none} body{padding:0; max-width:none} }
+</style>
+<style>
+.hll { background-color: #ffffcc }
+.c { color: #3D7B7B; font-style: italic } /* Comment */
+.err { border: 1px solid #F00 } /* Error */
+.k { color: #008000; font-weight: bold } /* Keyword */
+.o { color: #666 } /* Operator */
+.ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.cp { color: #9C6500 } /* Comment.Preproc */
+.cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.gd { color: #A00000 } /* Generic.Deleted */
+.ge { font-style: italic } /* Generic.Emph */
+.ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.gr { color: #E40000 } /* Generic.Error */
+.gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.gi { color: #008400 } /* Generic.Inserted */
+.go { color: #717171 } /* Generic.Output */
+.gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.gs { font-weight: bold } /* Generic.Strong */
+.gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.gt { color: #04D } /* Generic.Traceback */
+.kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.kp { color: #008000 } /* Keyword.Pseudo */
+.kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.kt { color: #B00040 } /* Keyword.Type */
+.m { color: #666 } /* Literal.Number */
+.s { color: #BA2121 } /* Literal.String */
+.na { color: #687822 } /* Name.Attribute */
+.nb { color: #008000 } /* Name.Builtin */
+.nc { color: #00F; font-weight: bold } /* Name.Class */
+.no { color: #800 } /* Name.Constant */
+.nd { color: #A2F } /* Name.Decorator */
+.ni { color: #717171; font-weight: bold } /* Name.Entity */
+.ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.nf { color: #00F } /* Name.Function */
+.nl { color: #767600 } /* Name.Label */
+.nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.nt { color: #008000; font-weight: bold } /* Name.Tag */
+.nv { color: #19177C } /* Name.Variable */
+.ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.w { color: #BBB } /* Text.Whitespace */
+.mb { color: #666 } /* Literal.Number.Bin */
+.mf { color: #666 } /* Literal.Number.Float */
+.mh { color: #666 } /* Literal.Number.Hex */
+.mi { color: #666 } /* Literal.Number.Integer */
+.mo { color: #666 } /* Literal.Number.Oct */
+.sa { color: #BA2121 } /* Literal.String.Affix */
+.sb { color: #BA2121 } /* Literal.String.Backtick */
+.sc { color: #BA2121 } /* Literal.String.Char */
+.dl { color: #BA2121 } /* Literal.String.Delimiter */
+.sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.s2 { color: #BA2121 } /* Literal.String.Double */
+.se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.sh { color: #BA2121 } /* Literal.String.Heredoc */
+.si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.sx { color: #008000 } /* Literal.String.Other */
+.sr { color: #A45A77 } /* Literal.String.Regex */
+.s1 { color: #BA2121 } /* Literal.String.Single */
+.ss { color: #19177C } /* Literal.String.Symbol */
+.bp { color: #008000 } /* Name.Builtin.Pseudo */
+.fm { color: #00F } /* Name.Function.Magic */
+.vc { color: #19177C } /* Name.Variable.Class */
+.vg { color: #19177C } /* Name.Variable.Global */
+.vi { color: #19177C } /* Name.Variable.Instance */
+.vm { color: #19177C } /* Name.Variable.Magic */
+.il { color: #666 } /* Literal.Number.Integer.Long */
+
+.nf { color: #5b8dd9 }                 /* function names: lighter blue */
+@media (prefers-color-scheme: dark) {
+  .nf { color: #8fb8ec }               /* lighter still on the dark theme */
+}
+html[data-theme="light"] .nf { color: #5b8dd9 }
+html[data-theme="dark"] .nf  { color: #8fb8ec }
+
+/* Module names in `import Project.FlappyBirdTutorial` are also pure #00F + bold;
+   give them the same lighter blue, and drop the bold so the line reads evenly. */
+.nn { color: #3f6cb0; font-weight: normal }
+@media (prefers-color-scheme: dark) {
+  .nn { color: #7ea9e0 }
+}
+html[data-theme="light"] .nn { color: #3f6cb0 }
+html[data-theme="dark"] .nn  { color: #7ea9e0 }
+
+
+picture { display: block; margin: 1rem 0; }
+picture img { margin: 0; }
+
+/* ---- bottom navigation panel (mirrors header.mdview-bar) ---- */
+nav.mdview-nav {
+  display: flex; gap: .75rem; align-items: center; justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  max-width: 46rem; margin: 2.5rem auto 0; padding: .5rem .75rem;
+  font-size: .8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: .6rem; background: var(--panel);
+}
+/* "top" is pinned to the right edge, mirroring the header's right-hand link,
+   without disturbing the centred Previous / Contents / Next group. */
+nav.mdview-nav > .mdview-top {
+  position: absolute; right: .75rem; top: 50%; transform: translateY(-50%);
+}
+@media (max-width: 34rem) {
+  nav.mdview-nav > .mdview-top { position: static; transform: none; }
+}
+nav.mdview-nav a {
+  color: var(--accent); text-decoration: none; white-space: nowrap;
+  padding: .1rem .15rem; border-radius: .25rem;
+}
+nav.mdview-nav a:hover, nav.mdview-nav a:focus {
+  text-decoration: underline; text-underline-offset: 2px;
+}
+
+/* ---- mirrored bar at the end of the page ---- */
+/* Standalone footer (pages with no Previous / Contents / Next panel) is styled
+   like the nav panel so the "top" link lands in the same right-hand spot. */
+footer.mdview-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem;
+  position: relative;
+  max-width: 46rem; margin: 2.5rem auto 0; padding: .5rem .75rem;
+  font-size: .8rem; color: var(--muted);
+  border: 1px solid var(--border); border-radius: .6rem; background: var(--panel);
+}
+footer.mdview-bar a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+footer.mdview-bar a:hover { text-decoration: underline; text-underline-offset: 2px; }
+footer.mdview-bar > .mdview-top { margin-left: auto; }
+
+/* ---- theme toggle button ---- */
+#theme-toggle {
+  position: fixed; top: .75rem; right: .75rem; z-index: 9999;
+  font: inherit; font-size: .72rem; line-height: 1;
+  padding: .5rem .65rem; cursor: pointer;
+  color: var(--muted); background: var(--panel);
+  border: 1px solid var(--border); border-radius: .5rem;
+  opacity: .55; transition: opacity .15s;
+}
+#theme-toggle:hover, #theme-toggle:focus { opacity: 1; }
+
+/* ---- explicit override: just restate mdview's own variables ---- */
+/* mdview paints only the body, which is a centred 46rem column. The area
+   outside it is the bare root element, and with color-scheme:dark the
+   browser paints that canvas dark no matter what --bg says. Style it
+   explicitly so the surround matches the page theme. */
+html { background: var(--bg); }
+html[data-theme="light"], html[data-theme="light"] body {
+  --bg:#fbf9f4; --fg:#1f1b16; --muted:#6b6257; --accent:#0f766e;
+  --panel:#f1ede4; --border:#e2ddd2; --code-bg:#f4f1ea;
+  color-scheme: light;
+  background-color: #fbf9f4;
+  color: #1f1b16;
+}
+html[data-theme="dark"], html[data-theme="dark"] body {
+  --bg:#100e0b; --fg:#e8e2d6; --muted:#a49a8c; --accent:#5ec8bd;
+  --panel:#1a1713; --border:#2a2620; --code-bg:#191612;
+  color-scheme: dark;
+  background-color: #100e0b;
+  color: #e8e2d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  picture img { border-radius: .5rem; }
+  /* "auto" mode: no data-theme attribute, so match the OS here as well */
+  html:not([data-theme]) { background: #100e0b; color-scheme: dark; }
+}
+
+@media print {
+  picture source { display: none; }
+  #theme-toggle { display: none; }
+}
+
+</style>
+<script>
+(function(){try{
+  var m = localStorage.getItem('type-families-tutorial-theme') || 'auto';
+  var d = document.documentElement;
+  var wantDark = (m === 'dark') || (m === 'auto' &&
+      window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (m === 'dark' || m === 'light') { d.setAttribute('data-theme', m); }
+  d.style.background = wantDark ? '#100e0b' : '#fbf9f4';
+  d.style.colorScheme = wantDark ? 'dark' : 'light';
+}catch(e){}})();
+</script>
+</head>
+<body id="top">
+<header class="mdview-bar"><span>05-gadts.md</span><a href="#page-bottom">bottom</a></header>
+<h1 id="gadts-constructors-that-refine-the-index">GADTs: constructors that refine the index</h1>
+<p><picture><source srcset="assets/img/dark/gadts-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/img/gadts.png" alt="a GADT constructor may return its own instance of the type"/></picture></p>
+<p>A <strong>GADT</strong> is a data declaration where each constructor states the exact type it
+returns — not just <code>Expr</code>, but <code>Expr Int</code>, <code>Expr Bool</code>, …</p>
+<h2 id="a-tiny-expression-language">A tiny expression language</h2>
+<p>The Haskell98 version:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">Expr'</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">Lit'</span><span class="w"> </span><span class="kt">Int</span>
+<span class="w">           </span><span class="o">|</span><span class="w"> </span><span class="kt">Add'</span><span class="w"> </span><span class="kt">Expr'</span><span class="w"> </span><span class="kt">Expr'</span>
+<span class="w">           </span><span class="o">|</span><span class="w"> </span><span class="kt">IsZero'</span><span class="w"> </span><span class="kt">Expr'</span>
+<span class="w">           </span><span class="o">|</span><span class="w"> </span><span class="kt">If'</span><span class="w"> </span><span class="kt">Expr'</span><span class="w"> </span><span class="kt">Expr'</span><span class="w"> </span><span class="kt">Expr'</span></code></pre></div>
+<p>Every constructor returns <code>Expr&#39;</code>. Nothing distinguishes <code>Lit&#39; 1</code> from
+<code>IsZero&#39; …</code> at the type level, so <code>Add&#39; (Lit&#39; 1) (IsZero&#39; …)</code> is perfectly
+well-typed and blows up at runtime.</p>
+<p>The GADT version:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="kr">where</span>
+<span class="w">  </span><span class="kt">Lit</span><span class="w">    </span><span class="ow">::</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="kt">Int</span>
+<span class="w">  </span><span class="kt">Add</span><span class="w">    </span><span class="ow">::</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="kt">Int</span>
+<span class="w">  </span><span class="kt">IsZero</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="kt">Bool</span>
+<span class="w">  </span><span class="kt">If</span><span class="w">     </span><span class="ow">::</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="kt">Bool</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="n">a</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>constructor</th>
+<th>returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Lit</code></td>
+<td><code>Expr Int</code></td>
+</tr>
+<tr>
+<td><code>Add</code></td>
+<td><code>Expr Int</code></td>
+</tr>
+<tr>
+<td><code>IsZero</code></td>
+<td><code>Expr Bool</code></td>
+</tr>
+<tr>
+<td><code>If</code></td>
+<td><code>Expr a</code> (any <code>a</code>, but the condition must be <code>Expr Bool</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>Expr Int</code> and <code>Expr Bool</code> are now <em>different types</em>, though they share a name.</p>
+<h2 id="an-evaluator-that-cannot-fail">An evaluator that cannot fail</h2>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">eval</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Expr</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">a</span>
+<span class="nf">eval</span><span class="w"> </span><span class="p">(</span><span class="kt">Lit</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">        </span><span class="ow">=</span><span class="w"> </span><span class="n">n</span>
+<span class="nf">eval</span><span class="w"> </span><span class="p">(</span><span class="kt">Add</span><span class="w"> </span><span class="n">e1</span><span class="w"> </span><span class="n">e2</span><span class="p">)</span><span class="w">    </span><span class="ow">=</span><span class="w"> </span><span class="n">eval</span><span class="w"> </span><span class="n">e1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">eval</span><span class="w"> </span><span class="n">e2</span>
+<span class="nf">eval</span><span class="w"> </span><span class="p">(</span><span class="kt">IsZero</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w">     </span><span class="ow">=</span><span class="w"> </span><span class="n">eval</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+<span class="nf">eval</span><span class="w"> </span><span class="p">(</span><span class="kt">If</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="n">f</span><span class="p">)</span>
+<span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="n">eval</span><span class="w"> </span><span class="n">c</span><span class="w">          </span><span class="ow">=</span><span class="w"> </span><span class="n">eval</span><span class="w"> </span><span class="n">t</span>
+<span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="n">otherwise</span><span class="w">       </span><span class="ow">=</span><span class="w"> </span><span class="n">eval</span><span class="w"> </span><span class="n">f</span></code></pre></div>
+<p>No <code>Maybe</code>, no <code>undefined</code>, no &ldquo;ill-typed expression&rdquo; case.</p>
+<p>Look at <code>eval (Lit n) = n</code>. Matching <code>Lit</code> tells GHC the input had type
+<code>Expr Int</code>, so the return type <code>a</code> <strong>is</strong> <code>Int</code>, and <code>n</code> (an <code>Int</code>) fits.
+Matching <code>IsZero</code> tells GHC <code>a ~ Bool</code>. Each branch is checked against the
+constructor it came from. This is <em>type refinement by pattern matching</em>.</p>
+<blockquote>
+<p><strong>Try it!</strong></p>
+<p>Uncomment in <code>code&#47;04-gadts.hs</code>:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">eval</span><span class="w"> </span><span class="p">(</span><span class="kt">Add</span><span class="w"> </span><span class="p">(</span><span class="kt">Lit</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="kt">Lit</span><span class="w"> </span><span class="kt">True</span><span class="p">))</span></code></pre></div>
+<pre><code>• Couldn&#39;t match type ‘Bool’ with ‘Int’
+  Expected: Expr Int
+    Actual: Expr Bool
+</code></pre>
+<p>That error message is an interpreter we did not have to write.</p>
+</blockquote>
+<h2 id="the-same-trick-on-the-board">The same trick on the board</h2>
+<p>Page 1&rsquo;s <code>linesOf</code> had to shrug at a malformed board:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="nf">linesOf</span><span class="w"> </span><span class="kr">_</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">[]</span><span class="w">     </span><span class="c1">-- a 2-cell board, a 10-cell board, anything</span></code></pre></div>
+<p>With a GADT we can give &ldquo;a board with exactly nine cells&rdquo; its own type:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">Board9</span><span class="w"> </span><span class="kr">where</span>
+<span class="w">  </span><span class="kt">Board9</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Cell</span>
+<span class="w">         </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Board9</span>
+
+<span class="nf">linesOf</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Board9</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[(</span><span class="kt">Cell</span><span class="p">,</span><span class="w"> </span><span class="kt">Cell</span><span class="p">,</span><span class="w"> </span><span class="kt">Cell</span><span class="p">)]</span>
+<span class="nf">linesOf</span><span class="w"> </span><span class="p">(</span><span class="kt">Board9</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="o">...</span><span class="w"> </span><span class="p">]</span><span class="w">     </span><span class="c1">-- no fallback possible</span></code></pre></div>
+<p><code>Board9</code> has exactly one constructor, and it takes exactly nine cells. There is
+no way to construct a 2-cell <code>Board9</code>, so the <code>linesOf _ = []</code> case is not
+merely unnecessary — it is <strong>impossible</strong>.</p>
+<h2 id="why-this-matters-for-the-real-code">Why this matters for the real code</h2>
+<p>GADT indices can be <em>any</em> kind, including a <code>DataKinds</code> kind:</p>
+<div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">SceneRef</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">SceneTag</span><span class="p">)</span><span class="w"> </span><span class="kr">where</span>
+<span class="w">  </span><span class="kt">SIntro</span><span class="w">     </span><span class="ow">::</span><span class="w"> </span><span class="kt">SceneRef</span><span class="w"> </span><span class="kt">'Intro</span>
+<span class="w">  </span><span class="kt">SAsteroids</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">SceneRef</span><span class="w"> </span><span class="kt">'Asteroids</span>
+<span class="w">  </span><span class="kt">SOutro</span><span class="w">     </span><span class="ow">::</span><span class="w"> </span><span class="kt">SceneRef</span><span class="w"> </span><span class="kt">'Outro</span></code></pre></div>
+<p>That is a GADT with a <code>DataKinds</code> index — the unification of pages 4 and 5. It
+is also the first half of <code>src&#47;Project&#47;Asteroids.hs</code>. Page 9 reads the whole
+thing.</p>
+<hr/>
+<nav class="mdview-nav"><a href="04-datakinds.html">← Previous</a> · <a href="README.html">Contents</a> · <a href="06-boards-as-types.html">Next: Boards as types →</a><a class="mdview-top" href="#top">top</a><span id="page-bottom"></span></nav>
+<script>
+
+(function () {
+  var KEY = 'type-families-tutorial-theme';
+  var root = document.documentElement;
+  var modes = ['auto', 'light', 'dark'];
+  var labels = { auto: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' };
+
+  function stored() {
+    try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; }
+  }
+  function apply(mode) {
+    if (mode === 'auto') { root.removeAttribute('data-theme'); }
+    else { root.setAttribute('data-theme', mode); }
+
+    var wantDark = (mode === 'dark') ||
+      (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    // Set the page background INLINE. Inline styles beat every stylesheet rule,
+    // so this cannot lose a specificity battle with mdview's own CSS.
+    var bg = wantDark ? '#100e0b' : '#fbf9f4';
+    var fg = wantDark ? '#e8e2d6' : '#1f1b16';
+    root.style.background = bg;
+    root.style.backgroundImage = 'none';
+    if (document.body) {
+      document.body.style.background = bg;
+      document.body.style.backgroundImage = 'none';
+      document.body.style.color = fg;
+    }
+
+    root.style.colorScheme = wantDark ? 'dark' : 'light';
+    var btn = document.getElementById('theme-toggle');
+    if (btn) { btn.textContent = labels[mode]; btn.title = 'Click to change: auto / light / dark'; }
+    swapImages(mode);
+  }
+  // Pick the matching diagram variant, overriding the <source> media query.
+  function swapImages(mode) {
+    var pics = document.querySelectorAll('picture');
+    for (var i = 0; i < pics.length; i++) {
+      var img = pics[i].querySelector('img');
+      var src = pics[i].querySelector('source');
+      if (!img || !src) continue;
+      if (!img.dataset.light) { img.dataset.light = img.getAttribute('src'); }
+      if (!img.dataset.dark) {
+        img.dataset.dark = src.getAttribute('srcset');
+      }
+      var wantDark = (mode === 'dark') ||
+        (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      img.setAttribute('src', wantDark ? img.dataset.dark : img.dataset.light);
+      // the media query must not fight an explicit choice
+      if (mode === 'dark') { src.setAttribute('media', 'not all'); }
+      else if (mode === 'light') { src.setAttribute('media', 'not all'); }
+      else { src.setAttribute('media', '(prefers-color-scheme: dark)'); }
+    }
+  }
+
+  var mode = stored();
+  apply(mode);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.createElement('button');
+    btn.id = 'theme-toggle';
+    btn.type = 'button';
+    btn.textContent = labels[mode];
+    btn.title = 'Click to change: auto / light / dark';
+    btn.addEventListener('click', function () {
+      mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+      try { localStorage.setItem(KEY, mode); } catch (e) {}
+      apply(mode);
+    });
+    document.body.appendChild(btn);
+    apply(mode);
+  });
+
+  // keep "auto" in sync when the OS setting changes
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+      if (stored() === 'auto' && !root.hasAttribute('data-theme')) { swapImages('auto'); }
+    });
+  } catch (e) {}
+})();
+
+</script>
+</body>
+</html>

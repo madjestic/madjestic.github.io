@@ -114,7 +114,11 @@ A):</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fmap</span> f (<span class="dt">Node</span> x ts) <span class="ot">=</span> <span class="dt">Node</span> (f x) (<span class="fu">map</span> (<span class="fu">fmap</span> f) ts)</span></code></pre></div>
 <p><br />
 </p>
-<p>The idea was to create a function that would walk through a tree-like data structure and do some stuff to it. First I spent 2 evenings designing (or understanding rather) a recursive patter-matching function. The evening I was able to compile it <em>and</em> produce the expected result – I felt quite content with myself…</p>
+<p>The idea was to create a function that would walk through a tree-like data
+structure and do some stuff to it.
+First I spent 2 evenings designing (or understanding rather) a recursive
+patter-matching function. The evening I was able to compile it <em>and</em> produce
+the expected result – I felt quite content with myself…</p>
 <p>C):</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ot">mapLabel ::</span>  <span class="dt">Eq</span> a <span class="ot">=&gt;</span> (a <span class="ot">-&gt;</span> b) <span class="ot">-&gt;</span> <span class="dt">Tree</span> a <span class="ot">-&gt;</span> <span class="dt">Tree</span> b</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mapLabel f (<span class="dt">Node</span> label []) <span class="ot">=</span> <span class="dt">Node</span> (f label) []</span>
@@ -124,11 +128,15 @@ A):</p>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            <span class="op">|</span> leaf t    <span class="ot">=</span>  <span class="dt">Node</span> (f label) [] <span class="op">:</span> subLeaves ts</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>			<span class="op">|</span> <span class="fu">otherwise</span> <span class="ot">=</span>  <span class="dt">Node</span> (f label) (subLeaves subTrees) <span class="op">:</span> subLeaves ts</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                <span class="kw">where</span> label    <span class="ot">=</span> rootLabel t</span></code></pre></div>
-<p>Just look at the awe-inspiring complexity of it!.. How is it even possible that my humble mind was able to grasp that? Then I revisited some of the related source-code inside Data.Tree module:</p>
+<p>Just look at the awe-inspiring complexity of it!.. How is it even possible that
+my humble mind was able to grasp that? Then I revisited some of the related
+source-code inside Data.Tree module:</p>
 <p>D):</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">instance</span> <span class="dt">Functor</span> <span class="dt">Tree</span> <span class="kw">where</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">fmap</span> f (<span class="dt">Node</span> x ts) <span class="ot">=</span> <span class="dt">Node</span> (f x) (<span class="fu">map</span> (<span class="fu">fmap</span> f) ts)</span></code></pre></div>
-<p>… So much for the awesome complexity. It turned out the the solution B) is functionally equivalent to A) and has additional benefit of being so much more concise and easy to re-factor into, say, this:</p>
+<p>… So much for the awesome complexity. It turned out the the solution B) is functionally
+equivalent to A) and has additional benefit of being so much more concise and
+easy to re-factor into, say, this:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fmap</span> f (<span class="dt">Node</span> x ts) <span class="ot">=</span> <span class="dt">Node</span> (f ts) (<span class="fu">map</span> (<span class="fu">fmap</span> f) ts)</span></code></pre></div>
 <p>(This function will recursively operate on ts (pattern-matched to subForest members), rather than on the x (rootLabel), as in the function above, without loosing readability – ain’t that just peachy?):</p>
 <p>Further example of the same principle:</p>
@@ -136,7 +144,7 @@ A):</p>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">-- A:</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ot">gamma ::</span> <span class="dt">Tree</span> <span class="dt">String</span> <span class="ot">-&gt;</span> <span class="dt">Tree</span> <span class="dt">String</span> <span class="ot">-&gt;</span> <span class="dt">Tree</span> <span class="dt">Int</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>gamma t k <span class="ot">=</span> <span class="dt">Node</span> a forest </span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>           <span class="kw">where</span> a      <span class="ot">=</span> (\[x, y] <span class="ot">-&gt;</span> x<span class="op">*</span>y) <span class="op">$</span> <span class="fu">map</span> <span class="fu">read</span> <span class="op">$</span> <span class="fu">map</span> rootLabel [t,k]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>           <span class="kw">where</span> a      <span class="ot">=</span> (<span class="op">\</span>[x, y] <span class="ot">-&gt;</span> x<span class="op">*</span>y) <span class="op">$</span> <span class="fu">map</span> <span class="fu">read</span> <span class="op">$</span> <span class="fu">map</span> rootLabel [t,k]</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                 forest <span class="ot">=</span> (multIntForests (subForest t) (subForest k)) </span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="ot">multIntTrees ::</span> <span class="dt">Tree</span> <span class="dt">String</span> <span class="ot">-&gt;</span> <span class="dt">Tree</span> <span class="dt">String</span> <span class="ot">-&gt;</span> <span class="dt">Tree</span> <span class="dt">Int</span></span>

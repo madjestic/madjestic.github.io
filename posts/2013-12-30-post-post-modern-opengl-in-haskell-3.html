@@ -102,11 +102,15 @@ img {
 <p><br />
 <br />
 We continue with introducing basic vertex/fragment shader support, vertex buffer array object.</p>
-<p>In this tutorial we are finally going to draw our first triangles and, as we are going to see, it adds a chunk of complexity to our code - in fact enough to feel that there could be another tutorial in-between tutorial01 and tutorial02 as there’s a noticable spike between the two at the moment. For now - fasten your seat-belts - we are going for a ride!</p>
+<p>In this tutorial we are finally going to draw our first triangles and,
+as we are going to see, it adds a chunk of complexity to our code - in fact enough to feel
+that there could be another tutorial in-between tutorial01 and tutorial02 as there’s
+a noticable spike between the two at the moment. For now - fasten your seat-belts - we are going for a ride!</p>
 <p>Parts of the code and module LoadShaders taken from <a href="https://github.com/haskell-opengl/GLUT/blob/master/examples/RedBook8/Chapter01/Triangles.hs">svenpanne GLUT example files</a></p>
 <p>The code was modified in order to exclude GLUT dependencies.<br />
 <br />
-The main addition on top what we have done in previous tutorials is the initRsources function, that is doing the following things:</p>
+The main addition on top what we have done in previous tutorials is the initRsources function, that
+is doing the following things:</p>
 <ol type="1">
 <li>Generates and binds an object name “triangles” to a VertexArrayObject:</li>
 </ol>
@@ -129,7 +133,7 @@ The main addition on top what we have done in previous tutorials is the initRsou
 3) Generates, binds an object name arrayBuffer to an ArrayBuffer and writes the vertices list to memory:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>  arrayBuffer <span class="ot">&lt;-</span> genObjectName</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  bindBuffer <span class="dt">ArrayBuffer</span> <span class="op">$=</span> <span class="dt">Just</span> arrayBuffer</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  withArray vertices <span class="op">$</span> \ptr <span class="ot">-&gt;</span> <span class="kw">do</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  withArray vertices <span class="op">$</span> <span class="op">\</span>ptr <span class="ot">-&gt;</span> <span class="kw">do</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> size <span class="ot">=</span> <span class="fu">fromIntegral</span> (numVertices <span class="op">*</span> sizeOf (<span class="fu">head</span> vertices))</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    bufferData <span class="dt">ArrayBuffer</span> <span class="op">$=</span> (size, ptr, <span class="dt">StaticDraw</span>)</span></code></pre></div>
 <p><br />
@@ -156,7 +160,8 @@ That makes this data accessible in the vertex shader:</p>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  currentProgram <span class="op">$=</span> <span class="dt">Just</span> program</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span> <span class="op">$</span> <span class="dt">Descriptor</span> triangles firstIndex (<span class="fu">fromIntegral</span> numVertices)</span></code></pre></div>
-<p>Phew! That was quite a mouthfull. A similar program in C++ could still run without GLSL shading part. Unfortunately it does not work with this example. If there’s a way - one day this tutorial may be split into two separate ones.</p>
+<p>Phew! That was quite a mouthfull. A similar program in C++ could still run without GLSL shading part.
+Unfortunately it does not work with this example. If there’s a way - one day this tutorial may be split into two separate ones.</p>
 <p><br />
 <br />
 Here’s the whole program:</p>
@@ -194,7 +199,7 @@ Here’s the whole program:</p>
 <span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>  arrayBuffer <span class="ot">&lt;-</span> genObjectName</span>
 <span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  bindBuffer <span class="dt">ArrayBuffer</span> <span class="op">$=</span> <span class="dt">Just</span> arrayBuffer</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  withArray vertices <span class="op">$</span> \ptr <span class="ot">-&gt;</span> <span class="kw">do</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  withArray vertices <span class="op">$</span> <span class="op">\</span>ptr <span class="ot">-&gt;</span> <span class="kw">do</span></span>
 <span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> size <span class="ot">=</span> <span class="fu">fromIntegral</span> (numVertices <span class="op">*</span> sizeOf (<span class="fu">head</span> vertices))</span>
 <span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    bufferData <span class="dt">ArrayBuffer</span> <span class="op">$=</span> (size, ptr, <span class="dt">StaticDraw</span>)</span>
 <span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>

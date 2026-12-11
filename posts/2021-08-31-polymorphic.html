@@ -146,7 +146,9 @@ img {
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>multi <span class="st">&quot;Int&quot;</span>   f <span class="ot">=</span> f (<span class="dv">1</span><span class="ot"> ::</span> <span class="dt">Int</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>multi <span class="st">&quot;Float&quot;</span> f <span class="ot">=</span> f (<span class="dv">1</span><span class="ot"> ::</span> <span class="dt">Float</span>)</span></code></pre></div>
 <p>Now think about what f can be :P…</p>
-<p>To be useful, you’ve got to include information that would let the caller figure out which of the two you’ve returned The easiest is obviously data Foo = FooInt Int | FooFloat Float, like in the second code example above. There’s also Data.Typeable, where the compiler provides some magic to give you a “tag” for every type and an existential wrapper that preserves the tag…</p>
+<p>To be useful, you’ve got to include information that would let the caller figure out which of the two you’ve returned
+The easiest is obviously data Foo = FooInt Int | FooFloat Float, like in the second code example above.
+There’s also Data.Typeable, where the compiler provides some magic to give you a “tag” for every type and an existential wrapper that preserves the tag…</p>
 <p>So, on the one hand the type of <code>... :: String -&gt; a</code> exists and is legit, e.g. <code>abort :: String -&gt; a</code>, <code>error :: String -&gt; a</code>, <code>absurd :: Void -&gt; a</code>, on the other hand they are, practically speaking, all special functions with seemingly no real way to make custom useful functions with the type of <code>... :: String -&gt; a</code>.</p>
 <p>To see why this can’t work, consider</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>main <span class="ot">=</span> <span class="kw">do</span></span>
@@ -157,7 +159,8 @@ img {
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>          <span class="co">-- the output be?</span></span></code></pre></div>
 <p>I hope that helps in case you ended up in a similar rabbit hole of haskell polymorphism.</p>
 <p><br />
-Special thanks to the contributors, whose questions and comments have provoked this post: OlexP, Morrow, Xal, Ailrun the Corgi</p>
+Special thanks to the contributors, whose questions and comments have provoked this post:
+OlexP, Morrow, Xal, Ailrun the Corgi</p>
 
 <img src="../images/null.png" style="width:10px;height:10px;">
 </p>

@@ -116,21 +116,22 @@ Plug in the keyboard into the USB port and check if your dmesg is showing someth
 <p><br />
 Assuming that you do, let’s do the following checks:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> aconnect <span class="at">-l</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 0: <span class="st">'System'</span> [type=kernel]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 0: <span class="st">'System'</span> <span class="pp">[</span><span class="ss">type=kernel</span><span class="pp">]</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">'Timer           '</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">1</span> <span class="st">'Announce        '</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connecting</span> To: 15:0, 128:0</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 14: <span class="st">'Midi Through'</span> [type=kernel]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 14: <span class="st">'Midi Through'</span> <span class="pp">[</span><span class="ss">type=kernel</span><span class="pp">]</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">'Midi Through Port-0'</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connected</span> From: 20:0</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 15: <span class="st">'OSS sequencer'</span> [type=kernel]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 15: <span class="st">'OSS sequencer'</span> <span class="pp">[</span><span class="ss">type=kernel</span><span class="pp">]</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">'Receiver        '</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connected</span> From: 0:1</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 20: <span class="st">'Keystation Mini 32'</span> [type=kernel,card=1]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 20: <span class="st">'Keystation Mini 32'</span> <span class="pp">[</span><span class="ss">type=kernel,card=1</span><span class="pp">]</span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">'Keystation Mini 32 MIDI 1'</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connecting</span> To: 14:0, 129:0</span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> aseqdump <span class="at">-p</span> 20</span></code></pre></div>
-<p>where <code>20</code> is the client number from the previous command - this can help you see if your midi device is producing any output. Then start qjackctrl and qsynth:</p>
+<p>where <code>20</code> is the client number from the previous command - this can help you see if your midi device is producing any output.
+Then start qjackctrl and qsynth:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> qjackctl</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> qsynth</span></code></pre></div>
 <p>If qsynth does not show up among ALSA devices, make sure that MIDI driver is set to <code>alsa_seq</code>, you should see a picture similar to the one below:<br />
@@ -138,7 +139,8 @@ Assuming that you do, let’s do the following checks:</p>
 <img src="../images/jack_midi_900.png" /><br />
 <br />
 If all went fine, connect your Keystation to Qsynth inside ALSA devices window and play some music!</p>
-<p>References <a href="https://wiki.archlinux.org/index.php/USB_MIDI_keyboards">arch-linux wiki</a></p>
+<p>References
+<a href="https://wiki.archlinux.org/index.php/USB_MIDI_keyboards">arch-linux wiki</a></p>
 
 <img src="../images/null.png" style="width:10px;height:10px;">
 </p>

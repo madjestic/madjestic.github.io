@@ -110,26 +110,34 @@ img {
 That’s in short. The whole story, however, is a little bit more complicated and goes somewhere along the lines the conversation I had on #haskell-beginners@freenode some time ago:<br />
 <br />
 </p>
-<p><strong>Me:</strong> I am trying to understand the concept of purity, and though, on the surface, the distinction seems obvious, there seems to be cases, where things are not so blunt as ” <code>IO ()</code> means <em>impure</em>”, isn’t it?</p>
+<p><strong>Me:</strong> I am trying to understand the concept of purity, and though, on
+the surface, the distinction seems obvious, there seems to be
+cases, where things are not so blunt as ” <code>IO ()</code> means <em>impure</em>”,
+isn’t it?</p>
 <p>For example, if pure = ref.transparent + no side effects <a href="https://en.wikipedia.org/wiki/Pure_function">(a definition from the wiki)</a>, then <code>fakeIO = return () :: IO ()</code> - does not it qualify as pure, even though its type is <code>IO ()</code>? It has no side effects, it always return the same value, it is, presumably, ref.transparent.</p>
-<p>If <code>readLn</code> is obviously <em>impure</em>, is not <code>putStrLn "Hello"</code>, in a sense, pure? I guess it’s <em>impure</em>, since it can be printed in different ways (via various output devices), is it why it’s <em>impure</em>? It always returns the same value and its side effect seems limited by printing - can impurity of putStrLn lead to rocket launch from a Moon-base somehow?</p>
+<p>If <code>readLn</code> is obviously <em>impure</em>, is not <code>putStrLn "Hello"</code>, in a sense, pure? I guess it’s <em>impure</em>, since it can be printed in different ways (via various output devices), is it why it’s <em>impure</em>? It always returns the same value and its side effect
+seems limited by printing - can impurity of putStrLn lead to
+rocket launch from a Moon-base somehow?</p>
 <p><strong>MarcelineVQ</strong>: IO is pure, you’ll be happy to know. The difference between <code>f :: String</code> and <code>f :: IO String</code> is that the first is a value of String and the second is an action that may result in a <code>String</code> when executed, haskell separates evaluation and execution, so both of these things are as pure as any other Haskell value in your code. <code>getLine :: IO String</code> contains a <code>String</code> in the same way that <code>/bin/ls</code> contains a list of files.</p>
 <p>You may see <code>IO</code> called <em>impure</em> sometimes, however IO is entirely pure. For example something like <code>putStrLn "foo" :: IO ()</code> describes a recipe for writing some output to the outside world, this recipe is pure, any <code>putStrLn "foo" :: IO ()</code> are always the same recipe and working with the recipe has no side effects. Haskell separates evaluation and execution, we can combine and modify recipes all we like <strong>[evaluation]</strong> and it’s not until we’re baking the cake <strong>[execution]</strong> that side effects would even be possible.</p>
 <p>The story is a little more complicated than that, but does this make sense as an idea?</p>
 <p><strong>Me:</strong>: does it mean that a function can be <em>pure</em> during evaluation, but when executed it may be <em>impure</em> (have sideefects)?</p>
 <p><strong>MarcelineVQ</strong>: That’s a great question, I’m not firm enough on the terminology to say for sure now that you’ve asked.</p>
-<p><strong>dmwit</strong>: Everything (okay, almost everything) in Haskell is referentially transparent, even terms of type IO Whatever. Different people mean different things by “<em>pure</em>”, but referentially transparent has a solid, technical definition.</p>
+<p><strong>dmwit</strong>: Everything (okay, almost everything) in Haskell is referentially transparent, even terms of type IO Whatever.
+Different people mean different things by “<em>pure</em>”, but referentially transparent has a solid, technical definition.</p>
 <p><strong>Me:</strong> Thanks. I guess now I need to better understand what are sideeffects (SEs) then. Let’s say that SE is some sort of interaction with the world (like reading a file or printing to the screen (that changes the state of the videodriver, which draws something on the screen as a result)) - but where do you draw the line then? I.e.: is not everything an interaction with the world? Say, thunks are being generated - does not it change the state of RAM, hence interaction with the world, hence it’s a SE?</p>
 <p><strong>ab9rf</strong>: Mmost of the time, we pretend that “processor state” doesn’t exist</p>
 <p><strong>Me:</strong>: So, every other change of state outside of “processor state” can be considered as a SE?</p>
 <p><strong>ab9rf</strong>: And so the “side effects” of making the processor do things, allocating memory, and so forth are ignored. we blithely assume that the processor will not malfunctio and that the runtime will not run out of memory.</p>
 <p>Consider whatever you want to be a “side effect” :)</p>
 <p>I think it’s better to approach this abstractly. Instead of spending a great deal of energy cataloging and categorizing the microscoping activities of the runtime system.</p>
-<p><strong>Me:</strong>: I would like to settle on some solid ground here, if possible - I don’t want to think of it as a matter of taste</p>
+<p><strong>Me:</strong>: I would like to settle on some solid ground here, if possible - I
+don’t want to think of it as a matter of taste</p>
 <p><strong>jle</strong>: side-effect is basically a concept that applies differently in every context, there’s no ‘universal’ definition; it’s pretty much context. Basically, you get to define the world you are talking about, and in doing that you define what side effects are and what non-side-effects are</p>
 <p><strong>Me</strong>: Nice, I like that! My next question after “what is <em>pure</em>, what is SE” would be: “what is <strong>world</strong>?” :)</p>
 <p><strong>jle</strong>: right, the definition of world also depends on the context. It’s sort of like picking the primitives of your deontation, think of it like the idea of ‘universe’ in set theory, there is no absolute idea of universe, just whatever is useful for what theorem or conclusion you are trying to prove or figure out.</p>
-<p><strong>Cale_:</strong>: It might all be much clearer if Haskell still had a formally specified <a href="https://en.wikipedia.org/wiki/Denotational_semantics">denotational semantics</a> (in principle it does, but in practice, nobody’s gone to the trouble since the very early versions)</p>
+<p><strong>Cale_:</strong>: It might all be much clearer if Haskell still had a formally
+specified <a href="https://en.wikipedia.org/wiki/Denotational_semantics">denotational semantics</a> (in principle it does, but in practice, nobody’s gone to the trouble since the very early versions)</p>
 <p><strong>jle</strong>: even if haskell had a formally defined <a href="https://en.wikipedia.org/wiki/Denotational_semantics">denotational semantics</a>, you can still talk about your own mini denotative semantics in an EDSL you write, so you have a completely different idea of universe, sideeffects, etc.</p>
 <p><strong>Cale_:</strong> Sure.</p>
 <p><strong>Me:</strong> Interesting</p>

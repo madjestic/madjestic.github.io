@@ -106,8 +106,10 @@ The term “Monad” comes from mathematics or philosophy, which exact meaning i
 <div class="small">
 <p><em>Here’s the synopsis, but you really don’t need to read it:</em></p>
 <p><em>A monad is a special case of a monoid.<br />
-A monoid is a mathematical structure: Set Theory describes it as a (set of values + some operator + identity element).<br />
-While Category Theory describes how it composes with other structures. Thus, (idea of) monad is related (loosely) to the (idea of a) function, defined over a set of elements, while identity element is required for mathematical consistency, which can be composed with other functions in a certain way.</em></p>
+A monoid is a mathematical structure:
+Set Theory describes it as a (set of values + some operator + identity element).<br />
+While Category Theory describes how it composes with other structures.
+Thus, (idea of) monad is related (loosely) to the (idea of a) function, defined over a set of elements, while identity element is required for mathematical consistency, which can be composed with other functions in a certain way.</em></p>
 <p><em>Why bother giving such a fancy explanation for something which looks awfully like an ordinary function then?</em></p>
 <p><em>Such interpretation of (the idea of) a function comes with a bonus from mathematics, as an algebra, allowing various code guarantees as well as ‘mathematically correct’ composability with other abstractions, which come with their own algebras and guarantees as well as ‘‘mathematically correct’… ad infinitum, while lambda calculus + syntactic sugar exposes it in haskell in the form of a Monad. For further reference: Set Theory and Category Theory.</em></p>
 </div>
@@ -120,7 +122,8 @@ It’s just a monoid in the category of endofunctors.<br />
 It’s a burrito.<br />
 </p>
 <h3 id="why-monad">Why Monad?</h3>
-<p>Here’s what it means in practice: The infamous <code>&gt;&gt;=</code> helps us pass non-monadic values to functions without leaving a monad. In case of the Maybe monad, the monadic aspect is the qualifier that we don’t know with certainty whether the value will be… IO monad and do-notations gives as an elegant way to compose functions which arguably makes haskell the best language to write imperative programs.</p>
+<p>Here’s what it means in practice:
+The infamous <code>&gt;&gt;=</code> helps us pass non-monadic values to functions without leaving a monad. In case of the Maybe monad, the monadic aspect is the qualifier that we don’t know with certainty whether the value will be… IO monad and do-notations gives as an elegant way to compose functions which arguably makes haskell the best language to write imperative programs.</p>
 <p>In other words we sequence functional transformations of values in an intuitive way. It allows us to write complex functions in such a way, that instead of a hard to read mess of nested functions, we express it as a simple set of actions. We are syntactically chaining functions together.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ot">regularBurrito ::</span> ()</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>regularBurrito <span class="ot">=</span> ()</span></code></pre></div>
@@ -147,7 +150,7 @@ It’s a burrito.<br />
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ot">add ::</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>add mx my <span class="ot">=</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  mx <span class="op">&gt;&gt;=</span> (\x <span class="ot">-&gt;</span> my <span class="op">&gt;&gt;=</span> (\y <span class="ot">-&gt;</span> <span class="fu">return</span> (x <span class="op">+</span> y)))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  mx <span class="op">&gt;&gt;=</span> (<span class="op">\</span>x <span class="ot">-&gt;</span> my <span class="op">&gt;&gt;=</span> (<span class="op">\</span>y <span class="ot">-&gt;</span> <span class="fu">return</span> (x <span class="op">+</span> y)))</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- | is equivalent to the following, using syntactic sugar:</span></span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ot">add' ::</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span></span>
@@ -171,7 +174,7 @@ It’s a burrito.<br />
 <p>Basically our custom type needs to implement this interface. In addition, it needs to satisfy the following laws, in order to be consistent with monadic algebra:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">return</span> a <span class="op">&gt;&gt;=</span> k                  <span class="ot">=</span>  k a</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> <span class="fu">return</span>             <span class="ot">=</span>  m</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> (\x <span class="ot">-&gt;</span> k x <span class="op">&gt;&gt;=</span> h)  <span class="ot">=</span>  (m <span class="op">&gt;&gt;=</span> k) <span class="op">&gt;&gt;=</span> h</span></code></pre></div>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> (<span class="op">\</span>x <span class="ot">-&gt;</span> k x <span class="op">&gt;&gt;=</span> h)  <span class="ot">=</span>  (m <span class="op">&gt;&gt;=</span> k) <span class="op">&gt;&gt;=</span> h</span></code></pre></div>
 <p><a href="https://wiki.haskell.org/Monad">source</a></p>
 <div class="small">
 <em>TODO : add a concrete example of a custom type, which is not Maybe or IO</em>

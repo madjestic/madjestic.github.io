@@ -115,7 +115,8 @@ Here’s a small textbook excercise that I decided to turn into a haskell progra
 <p><br />
 <br />
 </p>
-<p>And a small supporting function that returns True if the product is a full number, and False otherwise</p>
+<p>And a small supporting function that returns True if the product is a full number,
+and False otherwise</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ot">isDivisableBy ::</span> <span class="dt">RealFrac</span> a <span class="ot">=&gt;</span> a <span class="ot">-&gt;</span> a <span class="ot">-&gt;</span> <span class="dt">Bool</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>isDivisableBy n m <span class="ot">=</span> <span class="kw">let</span> fullNumber <span class="ot">=</span> <span class="fu">fromInteger</span> <span class="op">$</span> <span class="fu">round</span> (n<span class="op">/</span>m)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">in</span> (n<span class="op">/</span>m) <span class="op">==</span> fullNumber</span></code></pre></div>

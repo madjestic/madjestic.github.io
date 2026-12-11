@@ -1,15 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
     <title>A blog on Mathematics and Haskell</title>
+    <subtitle><![CDATA[Mathematics, Haskell, Emacs]]></subtitle>
     <link href="madjestic.github.io/atom.xml/atom.xml" rel="self" />
     <link href="madjestic.github.io/atom.xml" />
     <id>madjestic.github.io/atom.xml/atom.xml</id>
     <author>
         <name>Vladimir Lopatin</name>
+        
         <email>madjestic13@gmail.com</email>
+        
     </author>
-    <updated>2021-08-31T00:00:00Z</updated>
+    <updated>2026-12-11T00:00:00Z</updated>
     <entry>
+    <title>Types that Compute</title>
+    <link href="madjestic.github.io/atom.xml/posts/2026-12-11-types-that-compute.html" />
+    <id>madjestic.github.io/atom.xml/posts/2026-12-11-types-that-compute.html</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary type="html"><![CDATA[<!-- STYLESHEETS -->
+
+<style>
+img { 
+    width: 100%; 
+}
+</style>
+
+<!-- HEADER -->
+<div class="info">
+    Posted on December 11, 2026
+    
+</div>
+
+<!-- BODY -->
+<h3 id="a-tic-tac-toe-tour-of-type-classes-gadts-datakinds-type-families-and-existentials">A tic-tac-toe tour of type classes, GADTs, <code>DataKinds</code>, type families and existentials</h3>
+<p>A guided walk from “a type is a set of values” to “GHC plays tic-tac-toe while
+it compiles your program” — built up one small, runnable file at a time.</p>
+<p>The goal is not to memorise syntax. It is to get to the point where you can
+read something like this from the real project</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">SceneRef</span> (<span class="ot">t ::</span> <span class="dt">SceneTag</span>) <span class="kw">where</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">SIntro</span><span class="ot">     ::</span> <span class="dt">SceneRef</span> <span class="dt">&#39;Intro</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">SAsteroids</span><span class="ot"> ::</span> <span class="dt">SceneRef</span> <span class="dt">&#39;Asteroids</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">SOutro</span><span class="ot">     ::</span> <span class="dt">SceneRef</span> <span class="dt">&#39;Outro</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">SomeScene</span> <span class="kw">where</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">SomeScene</span><span class="ot"> ::</span> <span class="dt">SceneSpec</span> t <span class="ot">=&gt;</span> <span class="dt">SceneRef</span> t <span class="ot">-&gt;</span> <span class="dt">SomeScene</span></span></code></pre></div>
+<p>and know <em>why</em> it is written that way, what would break if you deleted a piece,
+and what alternatives exist.</p>
+<h3 id="read-the-tutorial">Read the tutorial</h3>
+<ol type="1">
+<li><a href="type-families/01-values.html">Values and types</a></li>
+<li><a href="type-families/02-classes.html">Type classes</a></li>
+<li><a href="type-families/03-classes-families.html">Classes vs families</a></li>
+<li><a href="type-families/04-datakinds.html"><code>DataKinds</code></a></li>
+<li><a href="type-families/05-gadts.html">GADTs</a></li>
+<li><a href="type-families/06-boards-as-types.html">Boards as types</a></li>
+<li><a href="type-families/07-type-families.html">Type families</a></li>
+<li><a href="type-families/08-existentials.html">Existentials</a></li>
+<li><a href="type-families/09-real-project.html">Back to the engine</a></li>
+</ol>
+<p>Or start at the <a href="type-families/index.html">table of contents</a>.</p>
+<p>Appendix:</p>
+<ul>
+<li><a href="type-families/appendix/A-errors.html">A — error messages you will meet</a></li>
+<li><a href="type-families/appendix/B-cheatsheet.html">B — cheat sheet</a></li>
+<li><a href="type-families/appendix/C-costs.html">C — what this costs at run time</a></li>
+</ul>
+
+<img src="../images/null.png" 
+style="width:10px;height:10px;">
+]]></summary>
+</entry>
+<entry>
     <title>Are Polymorphic Output Functions, given a concrete type, Possible?</title>
     <link href="madjestic.github.io/atom.xml/posts/2021-08-31-polymorphic.html" />
     <id>madjestic.github.io/atom.xml/posts/2021-08-31-polymorphic.html</id>
@@ -78,7 +140,9 @@ img {
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>multi <span class="st">&quot;Int&quot;</span>   f <span class="ot">=</span> f (<span class="dv">1</span><span class="ot"> ::</span> <span class="dt">Int</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>multi <span class="st">&quot;Float&quot;</span> f <span class="ot">=</span> f (<span class="dv">1</span><span class="ot"> ::</span> <span class="dt">Float</span>)</span></code></pre></div>
 <p>Now think about what f can be :P…</p>
-<p>To be useful, you’ve got to include information that would let the caller figure out which of the two you’ve returned The easiest is obviously data Foo = FooInt Int | FooFloat Float, like in the second code example above. There’s also Data.Typeable, where the compiler provides some magic to give you a “tag” for every type and an existential wrapper that preserves the tag…</p>
+<p>To be useful, you’ve got to include information that would let the caller figure out which of the two you’ve returned
+The easiest is obviously data Foo = FooInt Int | FooFloat Float, like in the second code example above.
+There’s also Data.Typeable, where the compiler provides some magic to give you a “tag” for every type and an existential wrapper that preserves the tag…</p>
 <p>So, on the one hand the type of <code>... :: String -&gt; a</code> exists and is legit, e.g. <code>abort :: String -&gt; a</code>, <code>error :: String -&gt; a</code>, <code>absurd :: Void -&gt; a</code>, on the other hand they are, practically speaking, all special functions with seemingly no real way to make custom useful functions with the type of <code>... :: String -&gt; a</code>.</p>
 <p>To see why this can’t work, consider</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>main <span class="ot">=</span> <span class="kw">do</span></span>
@@ -89,7 +153,8 @@ img {
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>          <span class="co">-- the output be?</span></span></code></pre></div>
 <p>I hope that helps in case you ended up in a similar rabbit hole of haskell polymorphism.</p>
 <p><br />
-Special thanks to the contributors, whose questions and comments have provoked this post: OlexP, Morrow, Xal, Ailrun the Corgi</p>
+Special thanks to the contributors, whose questions and comments have provoked this post:
+OlexP, Morrow, Xal, Ailrun the Corgi</p>
 
 <img src="../images/null.png" 
 style="width:10px;height:10px;">
@@ -231,7 +296,8 @@ img {
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>deriveJSON defaultOptions &#39;<span class="dt">&#39;Texture</span></span></code></pre></div>
 <p>Both are equivalent.</p>
-<p>Cheers, Vlad.</p>
+<p>Cheers,
+Vlad.</p>
 
 <img src="../images/null.png" 
 style="width:10px;height:10px;">
@@ -282,18 +348,25 @@ img {
 <h3 id="adding-basic-camera-controls.">01: Adding basic camera controls.</h3>
 <p>GitHub is a great source of code examples. Though there seemed to be no suitabke stackoverflow questions and answers, or tutorials, despite hours of searching that gave little to no useful results, after mosh-pitting together a number of code samples from awesome folks from GitHub, basic camera controlls were added.<br />
 No mouse input support yet. It feels like playing Doom with keyboard alone.</p>
-<p><img src="../images/output_02.png" /> <a href="https://www.youtube.com/watch?v=JqIMZHPDk5o">video</a></p>
-<p><img src="../images/output_03.png" /> <a href="https://www.youtube.com/watch?v=h6v8J7UkGFk">video</a></p>
-<p><img src="../images/output_04.png" /> <a href="https://www.youtube.com/watch?v=qNefvisENXI">video</a></p>
-<p><img src="../images/output_05.png" /> <a href="https://www.youtube.com/watch?v=jpZ_gdws-Nk">video</a></p>
+<p><img src="../images/output_02.png" />
+<a href="https://www.youtube.com/watch?v=JqIMZHPDk5o">video</a></p>
+<p><img src="../images/output_03.png" />
+<a href="https://www.youtube.com/watch?v=h6v8J7UkGFk">video</a></p>
+<p><img src="../images/output_04.png" />
+<a href="https://www.youtube.com/watch?v=qNefvisENXI">video</a></p>
+<p><img src="../images/output_05.png" />
+<a href="https://www.youtube.com/watch?v=jpZ_gdws-Nk">video</a></p>
 <h3 id="loading-models.">02: Loading models.</h3>
 <p>Loading anything more complex than a few triangles is begging for a model description and supporting authoring tools. There are many 3d modelling tools out there, I am most familiar with <a href="http://sidefx.com/">SideFX Houdini</a>, so let’s try to use the <a href="https://www.sidefx.com/products/houdini-apprentice/">free non-commercial version</a> and Houdini’s native <a href="https://www.sidefx.com/docs/houdini/io/formats/geo.html"><code>geo</code></a> format as a model description that our application can read and fix the gaps in-between with python plumbing.</p>
 <p>Let’s start with ~40K triangles:</p>
-<p><img src="../images/output_06.png" /> <a href="https://www.youtube.com/watch?v=lJfOzcvqTJ0">video</a></p>
+<p><img src="../images/output_06.png" />
+<a href="https://www.youtube.com/watch?v=lJfOzcvqTJ0">video</a></p>
 <p>Increase to ~50K tris:</p>
-<p><img src="../images/output_07.png" /> <a href="https://www.youtube.com/watch?v=7QpUubK6ADc">video</a></p>
+<p><img src="../images/output_07.png" />
+<a href="https://www.youtube.com/watch?v=7QpUubK6ADc">video</a></p>
 <p>loading ~250K took a few hours.</p>
-<p><img src="../images/output_08.png" /> <a href="https://www.youtube.com/watch?v=oiajlYck-50">video</a></p>
+<p><img src="../images/output_08.png" />
+<a href="https://www.youtube.com/watch?v=oiajlYck-50">video</a></p>
 <h3 id="project-files-binary-file-format.">03: Project files, binary file format.</h3>
 <p>At this point it became clear that:</p>
 <ul>
@@ -320,12 +393,19 @@ No mouse input support yet. It feels like playing Doom with keyboard alone.</p>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>	<span class="ot">]</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<p><img src="../images/output_09.png" /> <a href="https://www.youtube.com/watch?v=DApECcZsKfc">video</a></p>
+<p><img src="../images/output_09.png" />
+<a href="https://www.youtube.com/watch?v=DApECcZsKfc">video</a></p>
 <h3 id="debug-shaders-vertex-attributes.">04: Debug Shaders, vertex attributes.</h3>
-<p>Basic model loading is working, let’s expand supported attributes: Color, Alpha, Normal, UVW: <img src="../images/output_10.png" /> <a href="https://www.youtube.com/watch?v=KVFu1DjKTCE">video</a></p>
-<p>Add more test materials: <img src="../images/output_11.png" /> <a href="https://www.youtube.com/watch?v=IrTWsGjq6hc">video</a></p>
+<p>Basic model loading is working, let’s expand supported attributes: Color, Alpha, Normal, UVW:
+<img src="../images/output_10.png" />
+<a href="https://www.youtube.com/watch?v=KVFu1DjKTCE">video</a></p>
+<p>Add more test materials:
+<img src="../images/output_11.png" />
+<a href="https://www.youtube.com/watch?v=IrTWsGjq6hc">video</a></p>
 <h3 id="multiple-materials.">05: Multiple Materials.</h3>
-<p>It is obvious that a single object may need more than one material: <img src="../images/output_12.png" /> <a href="https://www.youtube.com/watch?v=EYwBZOm5GNE">video</a></p>
+<p>It is obvious that a single object may need more than one material:
+<img src="../images/output_12.png" />
+<a href="https://www.youtube.com/watch?v=EYwBZOm5GNE">video</a></p>
 <h3 id="multiple-objects.">06: Multiple Objects.</h3>
 <p>Where’s many materials - there’s many objects. Expand the project description to support multiple objects:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
@@ -342,7 +422,8 @@ No mouse input support yet. It feels like playing Doom with keyboard alone.</p>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>	<span class="ot">]</span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<p><img src="../images/output_13.png" /> <a href="https://www.youtube.com/watch?v=CSedgiMpKzg">video</a></p>
+<p><img src="../images/output_13.png" />
+<a href="https://www.youtube.com/watch?v=CSedgiMpKzg">video</a></p>
 <p>Many objects with individual update loops, expand project description:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;project&quot;</span><span class="fu">:</span></span>
@@ -358,17 +439,26 @@ No mouse input support yet. It feels like playing Doom with keyboard alone.</p>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>	<span class="ot">]</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<p><img src="../images/output_14.png" /> <a href="https://www.youtube.com/watch?v=S2WPuo63r5g">video</a></p>
-<p>More testing: <img src="../images/output_15.png" /> <a href="https://www.youtube.com/watch?v=rnkZqXXqWYA">video</a></p>
-<p>And more: <img src="../images/output_16.png" /> <a href="https://www.youtube.com/watch?v=Oqiyv4zhxWE">video</a></p>
+<p><img src="../images/output_14.png" />
+<a href="https://www.youtube.com/watch?v=S2WPuo63r5g">video</a></p>
+<p>More testing:
+<img src="../images/output_15.png" />
+<a href="https://www.youtube.com/watch?v=rnkZqXXqWYA">video</a></p>
+<p>And more:
+<img src="../images/output_16.png" />
+<a href="https://www.youtube.com/watch?v=Oqiyv4zhxWE">video</a></p>
 <h3 id="setting-up-a-space-scene.">07: Setting up a space scene.</h3>
-<p>Time to move beyond simple test scenes: <img src="../images/output_17.png" /> <a href="https://www.youtube.com/watch?v=oE2jpa8ojOk">video</a></p>
+<p>Time to move beyond simple test scenes:
+<img src="../images/output_17.png" />
+<a href="https://www.youtube.com/watch?v=oE2jpa8ojOk">video</a></p>
 <h3 id="realistic-space-distances-and-proportions.">08: Realistic space distances and proportions.</h3>
 <p>After initial composition is done, set the scene to realistic proportions and distances:</p>
-<p><img src="../images/output_18.png" /> <a href="https://www.youtube.com/watch?v=W4Ry082HYCA">video</a></p>
+<p><img src="../images/output_18.png" />
+<a href="https://www.youtube.com/watch?v=W4Ry082HYCA">video</a></p>
 <h3 id="loagarithmic-space.">09: Loagarithmic space.</h3>
 <p>Realistic proportions reveal floating point precision issues, as seen in the video. Logarithmic scales seem to fix it:</p>
-<p><img src="../images/output_19.png" /> <a href="https://www.youtube.com/watch?v=pHV2LUEQ-Dw">video</a></p>
+<p><img src="../images/output_19.png" />
+<a href="https://www.youtube.com/watch?v=pHV2LUEQ-Dw">video</a></p>
 <h3 id="saving-camera-position-and-more-fixes.">10: Saving camera position and more fixes.</h3>
 <p>Rainbow colors of the vertices reveal errors in attribute values. Let’s fix that. Logarithmic scales cause clipping artifacts. Also let’s further expand project format to support initial camera position:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
@@ -389,9 +479,11 @@ No mouse input support yet. It feels like playing Doom with keyboard alone.</p>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>		   <span class="dv">0</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">]</span></span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<p><img src="../images/output.png" /> <a href="https://www.youtube.com/watch?v=A5U13pmyawI">video</a></p>
+<p><img src="../images/output.png" />
+<a href="https://www.youtube.com/watch?v=A5U13pmyawI">video</a></p>
 <h4 id="references">References:</h4>
-<p>https://learnopengl.com/ http://learnyouahaskell.com/</p>
+<p>https://learnopengl.com/
+http://learnyouahaskell.com/</p>
 
 <img src="../images/null.png" 
 style="width:10px;height:10px;">
@@ -426,8 +518,10 @@ The term “Monad” comes from mathematics or philosophy, which exact meaning i
 <div class="small">
 <p><em>Here’s the synopsis, but you really don’t need to read it:</em></p>
 <p><em>A monad is a special case of a monoid.<br />
-A monoid is a mathematical structure: Set Theory describes it as a (set of values + some operator + identity element).<br />
-While Category Theory describes how it composes with other structures. Thus, (idea of) monad is related (loosely) to the (idea of a) function, defined over a set of elements, while identity element is required for mathematical consistency, which can be composed with other functions in a certain way.</em></p>
+A monoid is a mathematical structure:
+Set Theory describes it as a (set of values + some operator + identity element).<br />
+While Category Theory describes how it composes with other structures.
+Thus, (idea of) monad is related (loosely) to the (idea of a) function, defined over a set of elements, while identity element is required for mathematical consistency, which can be composed with other functions in a certain way.</em></p>
 <p><em>Why bother giving such a fancy explanation for something which looks awfully like an ordinary function then?</em></p>
 <p><em>Such interpretation of (the idea of) a function comes with a bonus from mathematics, as an algebra, allowing various code guarantees as well as ‘mathematically correct’ composability with other abstractions, which come with their own algebras and guarantees as well as ‘‘mathematically correct’… ad infinitum, while lambda calculus + syntactic sugar exposes it in haskell in the form of a Monad. For further reference: Set Theory and Category Theory.</em></p>
 </div>
@@ -440,7 +534,8 @@ It’s just a monoid in the category of endofunctors.<br />
 It’s a burrito.<br />
 </p>
 <h3 id="why-monad">Why Monad?</h3>
-<p>Here’s what it means in practice: The infamous <code>&gt;&gt;=</code> helps us pass non-monadic values to functions without leaving a monad. In case of the Maybe monad, the monadic aspect is the qualifier that we don’t know with certainty whether the value will be… IO monad and do-notations gives as an elegant way to compose functions which arguably makes haskell the best language to write imperative programs.</p>
+<p>Here’s what it means in practice:
+The infamous <code>&gt;&gt;=</code> helps us pass non-monadic values to functions without leaving a monad. In case of the Maybe monad, the monadic aspect is the qualifier that we don’t know with certainty whether the value will be… IO monad and do-notations gives as an elegant way to compose functions which arguably makes haskell the best language to write imperative programs.</p>
 <p>In other words we sequence functional transformations of values in an intuitive way. It allows us to write complex functions in such a way, that instead of a hard to read mess of nested functions, we express it as a simple set of actions. We are syntactically chaining functions together.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ot">regularBurrito ::</span> ()</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>regularBurrito <span class="ot">=</span> ()</span></code></pre></div>
@@ -467,7 +562,7 @@ It’s a burrito.<br />
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ot">add ::</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>add mx my <span class="ot">=</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  mx <span class="op">&gt;&gt;=</span> (\x <span class="ot">-&gt;</span> my <span class="op">&gt;&gt;=</span> (\y <span class="ot">-&gt;</span> <span class="fu">return</span> (x <span class="op">+</span> y)))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  mx <span class="op">&gt;&gt;=</span> (<span class="op">\</span>x <span class="ot">-&gt;</span> my <span class="op">&gt;&gt;=</span> (<span class="op">\</span>y <span class="ot">-&gt;</span> <span class="fu">return</span> (x <span class="op">+</span> y)))</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- | is equivalent to the following, using syntactic sugar:</span></span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ot">add&#39; ::</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span></span>
@@ -491,7 +586,7 @@ It’s a burrito.<br />
 <p>Basically our custom type needs to implement this interface. In addition, it needs to satisfy the following laws, in order to be consistent with monadic algebra:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">return</span> a <span class="op">&gt;&gt;=</span> k                  <span class="ot">=</span>  k a</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> <span class="fu">return</span>             <span class="ot">=</span>  m</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> (\x <span class="ot">-&gt;</span> k x <span class="op">&gt;&gt;=</span> h)  <span class="ot">=</span>  (m <span class="op">&gt;&gt;=</span> k) <span class="op">&gt;&gt;=</span> h</span></code></pre></div>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> (<span class="op">\</span>x <span class="ot">-&gt;</span> k x <span class="op">&gt;&gt;=</span> h)  <span class="ot">=</span>  (m <span class="op">&gt;&gt;=</span> k) <span class="op">&gt;&gt;=</span> h</span></code></pre></div>
 <p><a href="https://wiki.haskell.org/Monad">source</a></p>
 <div class="small">
 <em>TODO : add a concrete example of a custom type, which is not Maybe or IO</em>
@@ -543,8 +638,10 @@ The term “Monad” comes from mathematics or philosophy, which exact meaning i
 <div class="small">
 <p><em>Here’s the synopsis, but you really don’t need to read it:</em></p>
 <p><em>A monad is a special case of a monoid.<br />
-A monoid is a mathematical structure: Set Theory describes it as a (set of values + some operator + identity element).<br />
-While Category Theory describes how it composes with other structures. Thus, (idea of) monad is related (loosely) to the (idea of a) function, defined over a set of elements, while identity element is required for mathematical consistency, which can be composed with other functions in a certain way.</em></p>
+A monoid is a mathematical structure:
+Set Theory describes it as a (set of values + some operator + identity element).<br />
+While Category Theory describes how it composes with other structures.
+Thus, (idea of) monad is related (loosely) to the (idea of a) function, defined over a set of elements, while identity element is required for mathematical consistency, which can be composed with other functions in a certain way.</em></p>
 <p><em>Why bother giving such a fancy explanation for something which looks awefully like an ordinary function then?</em></p>
 <p><em>Such interpretation of (the idea of) a function comes with a bonus from mathematics, as an algebra, allowing various code gurantees as well as ‘mathematically correct’ composability with other abstractions, which come with their own algebras and guarantees as well as ‘mathematematically correct’… ad infinitum, while lambda calculus + syntactic sugar exposes it in haskell in the form of a Monad. For further reference: Set Theory and Category Theory.</em></p>
 </div>
@@ -557,7 +654,8 @@ It’s just a monoid in the category of endofunctors.<br />
 It’s a burrito.<br />
 </p>
 <h3 id="why-monad">Why Monad?</h3>
-<p>Here’s what it means in practice: The infamous <code>&gt;&gt;=</code> helps us pass non-monadic values to functions without leaving a monad. In case of the Maybe monad, the monadic aspect is the qualifier that we don’t know with certainty whether the value will be… IO monad and do-notations gives as an elegant way to compose functions which arguably makes haskell the best language to write imperative programs.</p>
+<p>Here’s what it means in practice:
+The infamous <code>&gt;&gt;=</code> helps us pass non-monadic values to functions without leaving a monad. In case of the Maybe monad, the monadic aspect is the qualifier that we don’t know with certainty whether the value will be… IO monad and do-notations gives as an elegant way to compose functions which arguably makes haskell the best language to write imperative programs.</p>
 <p>In other words we sequence functional transofrmations of values in an intuitive way. It allows us to write complex functions in such a way, that instead of a horrible nested mess, we get a simple set of imperative statements. We are syntactically chaining functions together.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ot">regularBurrito ::</span> ()</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>regularBurrito <span class="ot">=</span> ()</span></code></pre></div>
@@ -584,7 +682,7 @@ It’s a burrito.<br />
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ot">add ::</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>add mx my <span class="ot">=</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  mx <span class="op">&gt;&gt;=</span> (\x <span class="ot">-&gt;</span> my <span class="op">&gt;&gt;=</span> (\y <span class="ot">-&gt;</span> <span class="fu">return</span> (x <span class="op">+</span> y)))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  mx <span class="op">&gt;&gt;=</span> (<span class="op">\</span>x <span class="ot">-&gt;</span> my <span class="op">&gt;&gt;=</span> (<span class="op">\</span>y <span class="ot">-&gt;</span> <span class="fu">return</span> (x <span class="op">+</span> y)))</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- | is equivalent to the following, using syntactic sugar:</span></span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ot">add&#39; ::</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span> <span class="ot">-&gt;</span> <span class="dt">Maybe</span> <span class="dt">Int</span></span>
@@ -608,7 +706,7 @@ It’s a burrito.<br />
 <p>Basically our custom type needs to implement this interface. In addition, it needs to satisfy the following laws, in order to be consistent with monadic algebra:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">return</span> a <span class="op">&gt;&gt;=</span> k                  <span class="ot">=</span>  k a</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> <span class="fu">return</span>             <span class="ot">=</span>  m</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> (\x <span class="ot">-&gt;</span> k x <span class="op">&gt;&gt;=</span> h)  <span class="ot">=</span>  (m <span class="op">&gt;&gt;=</span> k) <span class="op">&gt;&gt;=</span> h</span></code></pre></div>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>m        <span class="op">&gt;&gt;=</span> (<span class="op">\</span>x <span class="ot">-&gt;</span> k x <span class="op">&gt;&gt;=</span> h)  <span class="ot">=</span>  (m <span class="op">&gt;&gt;=</span> k) <span class="op">&gt;&gt;=</span> h</span></code></pre></div>
 <p><a href="https://wiki.haskell.org/Monad">source</a></p>
 <div class="small">
 <em>TODO : add a concrete example of a custom type, which is not Maybe or IO</em>
@@ -769,7 +867,8 @@ img {
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="st">       License:       BSD</span></span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="st">      </span></span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="st">       [ Applications found : 1 ]</span></span></code></pre></div>
-<p>If all worked out as expected, now you can do <code>$ emerga euterpea</code> in order to merge the ebuild.<br />
+<p>If all worked out as expected, now you can do
+<code>$ emerga euterpea</code> in order to merge the ebuild.<br />
 <br />
 </p>
 <p>Happy hacking!</p>
@@ -817,21 +916,22 @@ Plug in the keyboard into the USB port and check if your dmesg is showing someth
 <p><br />
 Assuming that you do, let’s do the following checks:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> aconnect <span class="at">-l</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 0: <span class="st">&#39;System&#39;</span> [type=kernel]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 0: <span class="st">&#39;System&#39;</span> <span class="pp">[</span><span class="ss">type=kernel</span><span class="pp">]</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">&#39;Timer           &#39;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">1</span> <span class="st">&#39;Announce        &#39;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connecting</span> To: 15:0, 128:0</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 14: <span class="st">&#39;Midi Through&#39;</span> [type=kernel]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 14: <span class="st">&#39;Midi Through&#39;</span> <span class="pp">[</span><span class="ss">type=kernel</span><span class="pp">]</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">&#39;Midi Through Port-0&#39;</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connected</span> From: 20:0</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 15: <span class="st">&#39;OSS sequencer&#39;</span> [type=kernel]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 15: <span class="st">&#39;OSS sequencer&#39;</span> <span class="pp">[</span><span class="ss">type=kernel</span><span class="pp">]</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">&#39;Receiver        &#39;</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connected</span> From: 0:1</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 20: <span class="st">&#39;Keystation Mini 32&#39;</span> [type=kernel,card=1]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">client</span> 20: <span class="st">&#39;Keystation Mini 32&#39;</span> <span class="pp">[</span><span class="ss">type=kernel,card=1</span><span class="pp">]</span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="ex">0</span> <span class="st">&#39;Keystation Mini 32 MIDI 1&#39;</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>	<span class="ex">Connecting</span> To: 14:0, 129:0</span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> aseqdump <span class="at">-p</span> 20</span></code></pre></div>
-<p>where <code>20</code> is the client number from the previous command - this can help you see if your midi device is producing any output. Then start qjackctrl and qsynth:</p>
+<p>where <code>20</code> is the client number from the previous command - this can help you see if your midi device is producing any output.
+Then start qjackctrl and qsynth:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> qjackctl</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> qsynth</span></code></pre></div>
 <p>If qsynth does not show up among ALSA devices, make sure that MIDI driver is set to <code>alsa_seq</code>, you should see a picture similar to the one below:<br />
@@ -839,75 +939,8 @@ Assuming that you do, let’s do the following checks:</p>
 <img src="../images/jack_midi_900.png" /><br />
 <br />
 If all went fine, connect your Keystation to Qsynth inside ALSA devices window and play some music!</p>
-<p>References <a href="https://wiki.archlinux.org/index.php/USB_MIDI_keyboards">arch-linux wiki</a></p>
-
-<img src="../images/null.png" 
-style="width:10px;height:10px;">
-]]></summary>
-</entry>
-<entry>
-    <title>On Purity vs. Impurity in haskell.</title>
-    <link href="madjestic.github.io/atom.xml/posts/2018-11-02-on-purity-vs-impurity.html" />
-    <id>madjestic.github.io/atom.xml/posts/2018-11-02-on-purity-vs-impurity.html</id>
-    <published>2018-11-02T00:00:00Z</published>
-    <updated>2018-11-02T00:00:00Z</updated>
-    <summary type="html"><![CDATA[<!-- STYLESHEETS -->
-
-<style>
-img { 
-    width: 100%; 
-}
-</style>
-
-<!-- HEADER -->
-<div class="info">
-    Posted on November  2, 2018
-    
-</div>
-
-<!-- BODY -->
-<h4 id="on-purity-vs-impurity-in-haskell">On Purity vs Impurity in Haskell</h4>
-<p><br />
-</p>
-<em>“<code>IO ()</code> type signature is like a ”Danger: Minefield!” sign - it does not mean that everywhere you step there’s going to be a mine, but there can be a mine somewhere”.</em>
-<p style="text-align:right;">
-(c) hoknamahn, a XXII century philosopher.
-</p>
-<p><br />
-<br />
-That’s in short. The whole story, however, is a little bit more complicated and goes somewhere along the lines the conversation I had on #haskell-beginners@freenode some time ago:<br />
-<br />
-</p>
-<p><strong>Me:</strong> I am trying to understand the concept of purity, and though, on the surface, the distinction seems obvious, there seems to be cases, where things are not so blunt as ” <code>IO ()</code> means <em>impure</em>”, isn’t it?</p>
-<p>For example, if pure = ref.transparent + no side effects <a href="https://en.wikipedia.org/wiki/Pure_function">(a definition from the wiki)</a>, then <code>fakeIO = return () :: IO ()</code> - does not it qualify as pure, even though its type is <code>IO ()</code>? It has no side effects, it always return the same value, it is, presumably, ref.transparent.</p>
-<p>If <code>readLn</code> is obviously <em>impure</em>, is not <code>putStrLn "Hello"</code>, in a sense, pure? I guess it’s <em>impure</em>, since it can be printed in different ways (via various output devices), is it why it’s <em>impure</em>? It always returns the same value and its side effect seems limited by printing - can impurity of putStrLn lead to rocket launch from a Moon-base somehow?</p>
-<p><strong>MarcelineVQ</strong>: IO is pure, you’ll be happy to know. The difference between <code>f :: String</code> and <code>f :: IO String</code> is that the first is a value of String and the second is an action that may result in a <code>String</code> when executed, haskell separates evaluation and execution, so both of these things are as pure as any other Haskell value in your code. <code>getLine :: IO String</code> contains a <code>String</code> in the same way that <code>/bin/ls</code> contains a list of files.</p>
-<p>You may see <code>IO</code> called <em>impure</em> sometimes, however IO is entirely pure. For example something like <code>putStrLn "foo" :: IO ()</code> describes a recipe for writing some output to the outside world, this recipe is pure, any <code>putStrLn "foo" :: IO ()</code> are always the same recipe and working with the recipe has no side effects. Haskell separates evaluation and execution, we can combine and modify recipes all we like <strong>[evaluation]</strong> and it’s not until we’re baking the cake <strong>[execution]</strong> that side effects would even be possible.</p>
-<p>The story is a little more complicated than that, but does this make sense as an idea?</p>
-<p><strong>Me:</strong>: does it mean that a function can be <em>pure</em> during evaluation, but when executed it may be <em>impure</em> (have sideefects)?</p>
-<p><strong>MarcelineVQ</strong>: That’s a great question, I’m not firm enough on the terminology to say for sure now that you’ve asked.</p>
-<p><strong>dmwit</strong>: Everything (okay, almost everything) in Haskell is referentially transparent, even terms of type IO Whatever. Different people mean different things by “<em>pure</em>”, but referentially transparent has a solid, technical definition.</p>
-<p><strong>Me:</strong> Thanks. I guess now I need to better understand what are sideeffects (SEs) then. Let’s say that SE is some sort of interaction with the world (like reading a file or printing to the screen (that changes the state of the videodriver, which draws something on the screen as a result)) - but where do you draw the line then? I.e.: is not everything an interaction with the world? Say, thunks are being generated - does not it change the state of RAM, hence interaction with the world, hence it’s a SE?</p>
-<p><strong>ab9rf</strong>: Mmost of the time, we pretend that “processor state” doesn’t exist</p>
-<p><strong>Me:</strong>: So, every other change of state outside of “processor state” can be considered as a SE?</p>
-<p><strong>ab9rf</strong>: And so the “side effects” of making the processor do things, allocating memory, and so forth are ignored. we blithely assume that the processor will not malfunctio and that the runtime will not run out of memory.</p>
-<p>Consider whatever you want to be a “side effect” :)</p>
-<p>I think it’s better to approach this abstractly. Instead of spending a great deal of energy cataloging and categorizing the microscoping activities of the runtime system.</p>
-<p><strong>Me:</strong>: I would like to settle on some solid ground here, if possible - I don’t want to think of it as a matter of taste</p>
-<p><strong>jle</strong>: side-effect is basically a concept that applies differently in every context, there’s no ‘universal’ definition; it’s pretty much context. Basically, you get to define the world you are talking about, and in doing that you define what side effects are and what non-side-effects are</p>
-<p><strong>Me</strong>: Nice, I like that! My next question after “what is <em>pure</em>, what is SE” would be: “what is <strong>world</strong>?” :)</p>
-<p><strong>jle</strong>: right, the definition of world also depends on the context. It’s sort of like picking the primitives of your deontation, think of it like the idea of ‘universe’ in set theory, there is no absolute idea of universe, just whatever is useful for what theorem or conclusion you are trying to prove or figure out.</p>
-<p><strong>Cale_:</strong>: It might all be much clearer if Haskell still had a formally specified <a href="https://en.wikipedia.org/wiki/Denotational_semantics">denotational semantics</a> (in principle it does, but in practice, nobody’s gone to the trouble since the very early versions)</p>
-<p><strong>jle</strong>: even if haskell had a formally defined <a href="https://en.wikipedia.org/wiki/Denotational_semantics">denotational semantics</a>, you can still talk about your own mini denotative semantics in an EDSL you write, so you have a completely different idea of universe, sideeffects, etc.</p>
-<p><strong>Cale_:</strong> Sure.</p>
-<p><strong>Me:</strong> Interesting</p>
-<p><strong>Cale_:</strong> I just mean, what people are usually talking about when they say “side effect” of a program is any behaviour of the program which we care about, but which isn’t captured by discussing values (in the sense of denotations of programs)</p>
-<p><strong>Me:</strong> “still had a formally specified” - was it specified before?</p>
-<p><strong>Cale_:</strong> Yeah, I think someone did Haskell 1.0. Or some core language of Haskell 1.0, and then other stuff was handled by translation into that core. An interesting thing is that by encoding effects into a type like IO, we turn things which would have been side-effects into values to some extent - though what can be understood denotationally about IO actions is still rather shallow (Conal Elliott has likened it to a syntax-level encoding, and that’s mostly right).</p>
-<p>It still gives us a language with which to discuss equations between IO actions, but it doesn’t really tell us anything about what nontrivial equations might exist. For that, we’d need some machine model still – and so it becomes about the same as any imperative language. But still, you can maintain a distinction between evaluation of Haskell expressions, and execution of IO actions, and in ordinary Haskell programs, evaluation has no side effects, (while execution exists to carry out the effects described by the IO actions, so it seems strange to call them side effects at that point)<br />
-<em>(getting off my train, headed to the airport bound for London for Haskell eXchange)</em><br />
-<br />
-<em>The communication ends here.</em></p>
+<p>References
+<a href="https://wiki.archlinux.org/index.php/USB_MIDI_keyboards">arch-linux wiki</a></p>
 
 <img src="../images/null.png" 
 style="width:10px;height:10px;">

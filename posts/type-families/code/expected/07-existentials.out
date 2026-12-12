@@ -1,0 +1,7 @@
+xWin    : won by X
+aDraw   : no winner (yet, or a draw)
+existential winner: Just X
+intro
+game
+outro
+board: won by X

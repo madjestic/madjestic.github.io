@@ -89,6 +89,31 @@
 img { 
     width: 100%; 
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2em 0;
+    font-size: 0.95em;
+}
+table th,
+table td {
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    padding: 0.4em 0.6em;
+    vertical-align: top;
+    background: transparent;
+}
+table thead th {
+    background: rgba(128, 128, 128, 0.18);
+    font-weight: bold;
+    text-align: left;
+}
+table tbody tr:nth-child(even) {
+    background: rgba(128, 128, 128, 0.08);
+}
+table code {
+    white-space: nowrap;
+}
 </style>
 
 <!-- HEADER -->

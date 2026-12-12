@@ -284,49 +284,49 @@ point.</p>
 <td>1</td>
 <td><a href="01-values.html">Values and types</a></td>
 <td>types classify values; a board is data</td>
-<td><code>01-basics.hs</code></td>
+<td><a href="code/01-basics.hs"><code>01-basics.hs</code></a></td>
 </tr>
 <tr>
 <td>2</td>
 <td><a href="02-classes.html">Type classes</a></td>
 <td>a class is a contract; instances implement it</td>
-<td><code>02-typeclasses.hs</code></td>
+<td><a href="code/02-typeclasses.hs"><code>02-typeclasses.hs</code></a></td>
 </tr>
 <tr>
 <td>3</td>
 <td><a href="03-classes-families.html">Classes vs families</a></td>
 <td>one is a <em>value</em> lookup, the other a <em>type</em> function</td>
-<td><code>03b-classes-vs-families.hs</code></td>
+<td><a href="code/03b-classes-vs-families.hs"><code>03b-classes-vs-families.hs</code></a></td>
 </tr>
 <tr>
 <td>4</td>
 <td><a href="04-datakinds.html"><code>DataKinds</code></a></td>
 <td>promote <code>data</code> to the type level; make a <em>singleton</em></td>
-<td><code>03-datakinds.hs</code></td>
+<td><a href="code/03-datakinds.hs"><code>03-datakinds.hs</code></a></td>
 </tr>
 <tr>
 <td>5</td>
 <td><a href="05-gadts.html">GADTs</a></td>
 <td>constructors that refine the index; a total evaluator</td>
-<td><code>04-gadts.hs</code></td>
+<td><a href="code/04-gadts.hs"><code>04-gadts.hs</code></a></td>
 </tr>
 <tr>
 <td>6</td>
 <td><a href="06-boards-as-types.html">Boards as types</a></td>
 <td>a board <em>is</em> a type; the value mirror (<code>Rep</code>)</td>
-<td><code>05-boards-as-types.hs</code></td>
+<td><a href="code/05-boards-as-types.hs"><code>05-boards-as-types.hs</code></a></td>
 </tr>
 <tr>
 <td>7</td>
 <td><a href="07-type-families.html">Type families</a></td>
 <td>compute a winner at compile time</td>
-<td><code>06-type-families.hs</code></td>
+<td><a href="code/06-type-families.hs"><code>06-type-families.hs</code></a></td>
 </tr>
 <tr>
 <td>8</td>
 <td><a href="08-existentials.html">Existentials</a></td>
 <td>&ldquo;some board, I don&rsquo;t know which&rdquo; — and why</td>
-<td><code>07-existentials.hs</code></td>
+<td><a href="code/07-existentials.hs"><code>07-existentials.hs</code></a></td>
 </tr>
 <tr>
 <td>9</td>
@@ -346,8 +346,9 @@ type world safely.</p>
 </blockquote>
 <hr/>
 <h2 id="how-to-work-through-it">How to work through it</h2>
-<p>The markdown pages below are prose; the Haskell lives in <code>code&#47;</code>, one small
-file per chapter. Keep the page open next to the file — the page quotes and
+<p>The markdown pages below are prose; the Haskell lives in the
+<a href="code/"><code>code&#47;</code></a> folder in this post, one small
+file per chapter (click any filename in the table above to open it). Keep the page open next to the file — the page quotes and
 explains every line of it.</p>
 <p>Every page has the same shape:</p>
 <ol>
@@ -362,15 +363,19 @@ runghc 06-type-families.hs        # also: ghc -Wall -fno-code 06-type-families.h
 <p>Break any page: change one line, run <code>ghc -fno-code file.hs</code>, read the error.
 The &ldquo;Try it!&rdquo; boxes give you specific things to break.</p>
 <hr/>
-<h2 id="build-the-html">Build the HTML</h2>
-<p>This folder is a deck, built the same way as <code>docs&#47;presentation&#47;</code>:</p>
-<div class="codeblock"><pre><code class="language-bash">./build.sh            # render html/
-./build.sh --check    # type-check + run every file in code/ against expected output
-./build.sh --serve    # http://127.0.0.1:8000/
-./build.sh --watch    # rebuild + live-reload while editing</code></pre></div>
-<p><code>--check</code> is the important one for maintenance: it compiles every page with
-<code>-Wall</code> and diffs its output against <code>code&#47;expected&#47;*.out</code>, so a GHC upgrade
-that changes a reduction rule cannot silently invalidate a lesson.</p>
+<h2 id="the-code">The code</h2>
+<p>Every chapter&rsquo;s Haskell source lives next to this page, in
+<a href="code/"><code>code&#47;</code></a>:</p>
+<div class="codeblock"><pre><code class="language-text">code/01-basics.hs                    code/05-boards-as-types.hs
+code/02-typeclasses.hs               code/06-type-families.hs
+code/03-datakinds.hs                 code/07-existentials.hs
+code/03b-classes-vs-families.hs      code/expected/*.out</code></pre></div>
+<p>Each file is self-contained, compiles with <code>ghc -Wall</code> and runs with
+<code>runghc</code>. <code>code&#47;expected&#47;*.out</code> holds the reference output for each
+file, so you can diff your run against it (a GHC upgrade that changes a
+reduction rule cannot silently invalidate a lesson). Open any file directly
+from the chapter table above, e.g.
+<a href="code/06-type-families.hs"><code>code&#47;06-type-families.hs</code></a>.</p>
 <hr/>
 <h2 id="appendix">Appendix</h2>
 <ul>

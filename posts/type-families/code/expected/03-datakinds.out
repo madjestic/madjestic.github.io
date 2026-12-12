@@ -1,0 +1,4 @@
+type parameter is 'X; value is X
+type parameter is 'O; value is O
+Not 'X    = O
+Not 'O    = X

@@ -1,0 +1,5 @@
+Not 'X          = O
+Not 'O          = X
+Winner XRow     = X
+Winner OCol     = O
+Winner ADraw    = nobody

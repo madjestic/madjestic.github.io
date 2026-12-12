@@ -1,0 +1,12 @@
+empty board .................
+Nothing
+top row for X (built by setAt)
+Just X
+middle row for X ............
+Just X
+left column for O ...........
+Just O
+a DRAW (board made by hand)..
+Nothing
+a board with the wrong shape!
+Nothing

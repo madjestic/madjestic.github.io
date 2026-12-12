@@ -259,27 +259,34 @@ parallel worlds:</p>
 <table>
 <thead>
 <tr>
+<th>name</th>
 <th>value level</th>
 <th>type level</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>X  :: Player</code></td>
-<td><code>&#39;X  :: Player</code></td>
+<td><code>X</code></td>
+<td>a value, <code>X :: Player</code></td>
+<td>a type, <code>&#39;X :: Player</code></td>
 </tr>
 <tr>
-<td><code>O  :: Player</code></td>
-<td><code>&#39;O  :: Player</code></td>
+<td><code>O</code></td>
+<td>a value, <code>O :: Player</code></td>
+<td>a type, <code>&#39;O :: Player</code></td>
 </tr>
 <tr>
-<td><code>Player :: Type</code></td>
-<td><code>Player :: Type</code> — the <em>kind</em></td>
+<td><code>Player</code></td>
+<td>a type, <code>Player :: Type</code></td>
+<td>a <strong>kind</strong> (the kind of <code>&#39;X</code> and <code>&#39;O</code>)</td>
 </tr>
 </tbody>
 </table>
 <p>The quote <code>&#39;</code> means &ldquo;the promoted constructor&rdquo;. <code>Player</code> has become a <strong>kind</strong>;
-<code>&#39;X</code> and <code>&#39;O</code> are <strong>types</strong>.</p>
+<code>&#39;X</code> and <code>&#39;O</code> are <strong>types</strong>. At the value level <code>Player</code> is a type of kind
+<code>Type</code>; one level up, that same declaration gives you the kind <code>Player</code>.
+It is the same name in both worlds, and <code>DataKinds</code> keeps them apart by
+context.</p>
 <h2 id="promotion-is-free-and-erased">Promotion is free and erased</h2>
 <p>There is no second declaration and no run-time cost. Promoted constructors are
 types, and types are deleted before your program runs. You cannot print <code>&#39;X</code>;

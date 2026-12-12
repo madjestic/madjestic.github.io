@@ -329,8 +329,18 @@ so the computation always makes progress.</p>
 The type checker just told you the board is a draw.</p>
 </blockquote>
 <h2 id="the-one-line-summary">The one-line summary</h2>
-<p><code>UndecidableInstances</code> is needed only because families call other families. It
-is a promise from you that reduction terminates — nothing more mysterious.</p>
+<p>A <strong>type family</strong> is a function whose arguments and result are types. Give it a
+board-as-a-type and it <em>computes</em> a winner-as-a-type, all while GHC typechecks
+— no runtime code, no <code>Maybe</code> from a function you wrote. <code>Result (Winner XRow)</code>
+is the proof that the computation finished with a specific answer.</p>
+<p>Two extensions make this page work, and nothing else:</p>
+<ul>
+<li><code>TypeFamilies</code> — the <code>type family … where</code> syntax itself.</li>
+<li><code>UndecidableInstances</code> — needed only because one family (<code>AnyOf3</code>, <code>Rows</code>,
+<code>Cols</code>, <code>Diags</code>) calls another (<code>Line</code>, <code>Same</code>) in its right-hand side,
+which GHC&rsquo;s termination checker can no longer verify on its own. Enabling it
+is a <em>promise from you</em> that reduction terminates — nothing more mysterious.</li>
+</ul>
 <hr/>
 <nav class="mdview-nav"><a href="06-boards-as-types.html">← Previous</a> · <a href="README.html">Contents</a> · <a href="08-existentials.html">Next: Existentials →</a><a class="mdview-top" href="#top">top</a><span id="page-bottom"></span></nav>
 <script>

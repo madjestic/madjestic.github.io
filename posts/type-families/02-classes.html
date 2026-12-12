@@ -298,7 +298,7 @@ consider the player itself:</p>
 <div class="codeblock"><pre><code class="language-haskell"><span class="kr">data</span><span class="w"> </span><span class="kt">PX</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">PX</span>
 <span class="kr">data</span><span class="w"> </span><span class="kt">PO</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="kt">PO</span></code></pre></div>
 <p>The other player of a <code>PX</code> is a <code>PO</code> — a <strong>different type</strong>. A class method
-<code>pOther :: p -&gt; p</code> cannot express that: it must return the type it was given.</p>
+<code>flipP :: p -&gt; p</code> cannot express that: it must return the type it was given.</p>
 <p>That is the wall. A class answers <em>&ldquo;does this type have this behaviour?&rdquo;</em>. It
 cannot answer <em>&ldquo;what type is related to this type?&rdquo;</em>.</p>
 <blockquote>

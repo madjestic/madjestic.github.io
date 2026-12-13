@@ -146,6 +146,66 @@ I am not crazy, and it’s a legit question :P<br />
 <br />
 “Hardly anything more unfortunate can befall a scientific writer than to have one of the foundations of his edifice shaken after the work is finished. This was the position I was placed in by a letter of Mr. Bertrand Russell, just when the printing of this volume was nearing its completion.”<br />
 </p>
+<h4 id="a-proof-that-224-checked-by-ghc">A proof that 2+2=4, checked by GHC</h4>
+<p><br />
+Frege found a gap in Leibniz’s proof, and Grassmann’s definition of addition is
+faulty. So let’s stop hand-waving and let the type checker do the arithmetic:<br />
+</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ot">{-# LANGUAGE DataKinds #-}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ot">{-# LANGUAGE TypeFamilies #-}</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">module</span> <span class="dt">Main</span> <span class="kw">where</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">Number</span> <span class="ot">=</span> <span class="dt">One</span> <span class="op">|</span> <span class="dt">Two</span> <span class="op">|</span> <span class="dt">Three</span> <span class="op">|</span> <span class="dt">Four</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">deriving</span> <span class="dt">Show</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="dt">NumberRep</span> (<span class="ot"> n ::</span> <span class="dt">Number</span>) <span class="kw">where</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">NOne</span><span class="ot">   ::</span> <span class="dt">NumberRep</span> <span class="dt">'One</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">NTwo</span><span class="ot">   ::</span> <span class="dt">NumberRep</span> <span class="dt">'Two</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">NThree</span><span class="ot"> ::</span> <span class="dt">NumberRep</span> <span class="dt">'Three</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">NFour</span><span class="ot">  ::</span> <span class="dt">NumberRep</span> <span class="dt">'Four</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> <span class="dt">Add</span><span class="ot"> ::</span> <span class="dt">Number</span> <span class="ot">-&gt;</span> <span class="dt">Number</span> <span class="ot">-&gt;</span> <span class="dt">Number</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> <span class="kw">family</span> <span class="dt">Add</span> a b <span class="kw">where</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Add</span> <span class="dt">'One</span> <span class="dt">'One</span> <span class="ot">=</span> <span class="dt">'Two</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Add</span> <span class="dt">'One</span> <span class="dt">'Two</span> <span class="ot">=</span> <span class="dt">'Three</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Add</span> <span class="dt">'Two</span> <span class="dt">'One</span> <span class="ot">=</span> <span class="dt">'Three</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Add</span> <span class="dt">'Three</span> <span class="dt">'One</span> <span class="ot">=</span> <span class="dt">'Four</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Add</span> <span class="dt">'One</span> <span class="dt">'Three</span> <span class="ot">=</span> <span class="dt">'Four</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Add</span> <span class="dt">'Two</span> <span class="dt">'Two</span>   <span class="ot">=</span> <span class="dt">'Four</span></span></code></pre></div>
+<p><br />
+The <code>Number</code> kind is promoted to the type level by <code>DataKinds</code>, <code>NumberRep</code> is
+its singleton witness type that smuggle a value whose type mentions the type into runtime,
+and <code>Add</code> is a <em>type-level function</em>: it maps two
+numbers-as-types to a third one.<br />
+What is left is a proof by reflexivity — <code>a :~: b</code> is inhabited only when <code>a</code>
+and <code>b</code> are the very same type:<br />
+</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> a <span class="op">:~:</span> b <span class="kw">where</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Refl</span><span class="ot"> ::</span> a <span class="op">:~:</span> a</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ot">twoPlusTwoIsFour ::</span> <span class="dt">Add</span> <span class="dt">'Two</span> <span class="dt">'Two</span> <span class="op">:~:</span> <span class="dt">'Four</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>twoPlusTwoIsFour <span class="ot">=</span> <span class="dt">Refl</span></span></code></pre></div>
+<p><br />
+The error in a proof is a compile-time error: the fact that this compiles is
+what checks that the proof is correct, and the logic by reflexivity is sound.
+The proof itself is never run — it exists only to be type-checked.<br />
+</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ot">main ::</span> <span class="dt">IO</span> ()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>main <span class="ot">=</span> <span class="kw">do</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">putStrLn</span> <span class="op">$</span> <span class="st">&quot;It compiles, therefore it's correct.&quot;</span></span></code></pre></div>
+<p><br />
+And once we have a value-level mirror, we can also <em>compute</em> with it:<br />
+</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- evaluate a type-level number into its representation</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ot">toRep ::</span> <span class="dt">NumberRep</span> n <span class="ot">-&gt;</span> <span class="dt">String</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>toRep <span class="dt">NOne</span>   <span class="ot">=</span> <span class="st">&quot;One&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>toRep <span class="dt">NTwo</span>   <span class="ot">=</span> <span class="st">&quot;Two&quot;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>toRep <span class="dt">NThree</span> <span class="ot">=</span> <span class="st">&quot;Three&quot;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>toRep <span class="dt">NFour</span>  <span class="ot">=</span> <span class="st">&quot;Four&quot;</span></span></code></pre></div>
+<p><br />
+<code>toRep NTwo</code> is <code>"Two"</code>, <code>Add 'Two 'Two</code> is <code>'Four</code>, and Frege can rest in
+piece: the gap is closed, at least for two plus two.</p>
 
 <img src="../images/null.png" style="width:10px;height:10px;">
 </p>
